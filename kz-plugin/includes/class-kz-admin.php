@@ -29,6 +29,11 @@ class KZ_Admin {
             'shortcode' => 'kz_eventhome_blok',
             'params'    => 'date, title, link, past, margin_bottom',
         ),
+        'eventblok'        => array(
+            'label'     => 'KZ-Eventblok Lijst',
+            'shortcode' => 'kz_eventblok',
+            'params'    => 'margin_bottom, leeg_tekst, el_class',
+        ),
         'header_link'      => array(
             'label'     => 'KZ-Header Link',
             'shortcode' => 'kz_header_link',
@@ -108,6 +113,7 @@ class KZ_Admin {
         add_action( 'admin_post_kz_plugin_check_updates', array( $this, 'handle_check_updates' ) );
         add_action( 'admin_post_kz_plugin_link_in_bio_verversen', array( $this, 'handle_link_in_bio_verversen' ) );
         add_action( 'admin_post_kz_plugin_motto_verversen', array( $this, 'handle_motto_verversen' ) );
+        add_action( 'admin_post_kz_plugin_eventblok_verversen', array( $this, 'handle_eventblok_verversen' ) );
         add_action( 'admin_post_kz_plugin_paginas_verversen', array( $this, 'handle_paginas_verversen' ) );
         add_action( 'admin_post_kz_plugin_fotos_kopieren', array( $this, 'handle_fotos_kopieren' ) );
     }
@@ -170,6 +176,7 @@ class KZ_Admin {
         // Adres en sleutel zijn gedeeld: na opslaan alles opnieuw ophalen.
         KZ_Link_In_Bio::vergeet_cache();
         KZ_Element_Motto::vergeet_cache();
+        KZ_Element_Eventblok::vergeet_cache();
         KZ_Element_Pagina::vergeet_cache();
 
         wp_safe_redirect( add_query_arg( array( 'page' => 'kz-plugin', 'kz_saved' => '1' ), admin_url( 'admin.php' ) ) );
@@ -225,6 +232,21 @@ class KZ_Admin {
         exit;
     }
 
+    /** Haalt het EventBlok meteen opnieuw op, zonder op de cache te wachten. */
+    public function handle_eventblok_verversen() {
+        check_admin_referer( 'kz_plugin_eventblok_verversen' );
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( 'Geen toegang' );
+        }
+
+        KZ_Element_Eventblok::vergeet_cache();
+        KZ_Element_Eventblok::gegevens();
+
+        wp_safe_redirect( add_query_arg( array( 'page' => 'kz-plugin', 'kz_eventblok_ververst' => '1' ), admin_url( 'admin.php' ) ) . '#kz-eventblok' );
+        exit;
+    }
+
     /** Leegt de cache van alle KZ-Pagina's; het volgende bezoek haalt vers op. */
     public function handle_paginas_verversen() {
         check_admin_referer( 'kz_plugin_paginas_verversen' );
@@ -275,6 +297,7 @@ class KZ_Admin {
         $link_sleutel      = get_option( KZ_Link_In_Bio::OPTIE_SLEUTEL, '' );
         $link_status       = get_option( KZ_Link_In_Bio::OPTIE_STATUS );
         $motto_status      = get_option( KZ_Element_Motto::OPTIE_STATUS );
+        $eventblok_status  = get_option( KZ_Element_Eventblok::OPTIE_STATUS );
         $pagina_status     = get_option( KZ_Element_Pagina::OPTIE_STATUS );
         $fotos             = KZ_Spiegel::overzicht();
         ?>
@@ -292,6 +315,9 @@ class KZ_Admin {
             <?php endif; ?>
             <?php if ( isset( $_GET['kz_motto_ververst'] ) ) : ?>
                 <div class="notice notice-success is-dismissible"><p>Motto's opnieuw opgehaald.</p></div>
+            <?php endif; ?>
+            <?php if ( isset( $_GET['kz_eventblok_ververst'] ) ) : ?>
+                <div class="notice notice-success is-dismissible"><p>EventBlok opnieuw opgehaald.</p></div>
             <?php endif; ?>
             <?php if ( isset( $_GET['kz_fotos_gelukt'] ) ) : ?>
                 <div class="notice notice-success is-dismissible"><p>
@@ -455,6 +481,32 @@ class KZ_Admin {
                 <?php wp_nonce_field( 'kz_plugin_motto_verversen' ); ?>
                 <input type="hidden" name="action" value="kz_plugin_motto_verversen" />
                 <button type="submit" class="button button-secondary">Motto's nu opnieuw ophalen</button>
+            </form>
+
+            <h2 id="kz-eventblok" style="margin-top: 30px;">EventBlok</h2>
+            <p>
+                Welke evenementen het element KZ-Eventblok Lijst (<code>[kz_eventblok]</code>) toont, kies je in KZ-Studio onder Website &rarr; EventBlok.
+                Deze site haalt die elke minuut op, met het Supabase-adres en de anon-key van de koppeling hierboven.
+            </p>
+            <p>
+                <strong>Laatst opgehaald:</strong>
+                <?php
+                if ( is_array( $eventblok_status ) ) {
+                    echo esc_html( wp_date( 'j F Y H:i:s', (int) $eventblok_status['tijd'] ) ) . ' &mdash; ';
+                    if ( $eventblok_status['ok'] ) {
+                        echo '<span style="color:#008a20;">gelukt</span> (' . esc_html( $eventblok_status['melding'] ) . ')';
+                    } else {
+                        echo '<span style="color:#d63638;">mislukt</span>: ' . esc_html( $eventblok_status['melding'] );
+                    }
+                } else {
+                    echo 'Nog niet.';
+                }
+                ?>
+            </p>
+            <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+                <?php wp_nonce_field( 'kz_plugin_eventblok_verversen' ); ?>
+                <input type="hidden" name="action" value="kz_plugin_eventblok_verversen" />
+                <button type="submit" class="button button-secondary">EventBlok nu opnieuw ophalen</button>
             </form>
 
             <h2 id="kz-paginas" style="margin-top: 30px;">Pagina's</h2>

@@ -1,0 +1,278 @@
+<?php
+/**
+ * KZ-Eventblok Lijst — shortcode [kz_eventblok]
+ *
+ * Eén element voor de hele lijst evenementen op de homepage, in plaats van
+ * losse KZ-Event Blokken. Welke evenementen erin staan kies je in KZ-Studio
+ * (Website → EventBlok), uit de evenementenkalender (Toolbox → Evenementen).
+ * Die gegevens staan in Supabase; deze klasse haalt ze op via de openbare
+ * functie eventblok_ophalen() (KZ-Studio, migratie 0068) met hetzelfde
+ * Supabase-adres en dezelfde anon-key als de Link-In-Bio, bewaart ze een
+ * minuut en valt bij een storing terug op de laatste goede versie.
+ *
+ * Elk evenement wordt precies hetzelfde blok als KZ-Event Blok (dezelfde
+ * klassen en CSS in style.css). Vanaf de dag na de einddatum is een
+ * evenement "verleden" en krijgt het de lichte variant — dezelfde regel als
+ * isVerleden() in KZ-Studio (src/lib/kalender.ts); houd ze gelijk.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+class KZ_Element_Eventblok {
+
+    const SHORTCODE = 'kz_eventblok';
+
+    /** De laatste goede lijst, voor als Supabase even niet antwoordt. */
+    const OPTIE_LAATST   = 'kz_eventblok_laatst';
+    /** Wanneer en met welk resultaat er voor het laatst is opgehaald. */
+    const OPTIE_STATUS   = 'kz_eventblok_status';
+    const CACHE          = 'kz_eventblok';
+    const CACHE_SECONDEN = 60;
+
+    const MAANDEN = array( 'JAN', 'FEB', 'MRT', 'APR', 'MEI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC' );
+
+    public static function register_shortcode() {
+        add_shortcode( self::SHORTCODE, array( __CLASS__, 'render' ) );
+    }
+
+    public static function register_vc_map() {
+        if ( ! function_exists( 'vc_map' ) ) {
+            return;
+        }
+        vc_map(
+            array(
+                'name'        => 'KZ-Eventblok Lijst',
+                'base'        => self::SHORTCODE,
+                'description' => __( 'De evenementen die in KZ-Studio (Website → EventBlok) zijn aangevinkt.', 'kz-plugin' ),
+                'category'    => 'Kraonige Zwaone',
+                'icon'        => 'kz-icon-event',
+                'params'      => array(
+                    array(
+                        'type'        => 'textfield',
+                        'heading'     => __( 'Ruimte tussen de blokken (px)', 'kz-plugin' ),
+                        'param_name'  => 'margin_bottom',
+                        'std'         => '10',
+                        'description' => __( 'Zelfde als de onderste marge van KZ-Event Blok (standaard 10px).', 'kz-plugin' ),
+                    ),
+                    array(
+                        'type'        => 'textfield',
+                        'heading'     => __( 'Tekst als de lijst leeg is', 'kz-plugin' ),
+                        'param_name'  => 'leeg_tekst',
+                        'std'         => '',
+                        'description' => __( 'Leeg = niets tonen.', 'kz-plugin' ),
+                    ),
+                    array(
+                        'type'       => 'textfield',
+                        'heading'    => __( 'Extra CSS-klasse', 'kz-plugin' ),
+                        'param_name' => 'el_class',
+                    ),
+                ),
+            )
+        );
+    }
+
+    public static function render( $atts ) {
+        // Een wijziging in KZ-Studio, en een evenement dat "verleden" wordt,
+        // moeten binnen een paar minuten zichtbaar zijn.
+        do_action( 'litespeed_control_set_ttl', 300 );
+        $atts = shortcode_atts(
+            array(
+                'margin_bottom' => '10',
+                'leeg_tekst'    => '',
+                'el_class'      => '',
+            ),
+            $atts,
+            self::SHORTCODE
+        );
+
+        $lijst = self::gegevens();
+        if ( null === $lijst ) {
+            return self::uitleg( 'nog geen gegevens uit KZ-Studio opgehaald' );
+        }
+
+        $klasse = trim( 'kz-eventblok-lijst ' . implode( ' ', array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $atts['el_class'] ) ) ) );
+
+        if ( empty( $lijst ) ) {
+            $leeg = trim( (string) $atts['leeg_tekst'] );
+            if ( '' === $leeg ) {
+                return self::uitleg( 'er staan geen evenementen in het EventBlok' );
+            }
+            return '<div class="' . esc_attr( $klasse ) . '"><p class="kz-eventblok-leeg">' . esc_html( $leeg ) . '</p></div>';
+        }
+
+        $marge = trim( (string) $atts['margin_bottom'] );
+        $marge = preg_match( '/^\d+$/', $marge ) ? absint( $marge ) : 10;
+        $stijl = ' style="margin-bottom:' . esc_attr( $marge ) . 'px;"';
+
+        $vandaag = current_time( 'Y-m-d' );
+        $uit     = '<div class="' . esc_attr( $klasse ) . '">';
+        foreach ( $lijst as $ev ) {
+            $klassen = 'KZ-EVENTHOME-BLOK';
+            if ( self::is_verleden( $ev['start'], $ev['eind'], $vandaag ) ) {
+                $klassen .= ' KZ-EVENTHOME--licht';
+            }
+            $titel = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $ev['titel'], 'UTF-8' ) : strtoupper( $ev['titel'] );
+            $binnen = '<div class="KZ-EVENTHOME-DATUM">' . esc_html( self::datum( $ev['start'] ) ) . '</div>'
+                . '<div class="KZ-EVENTHOME-TITEL">' . esc_html( $titel ) . '</div>';
+
+            if ( '' !== $ev['link'] ) {
+                $href = 0 === strpos( $ev['link'], '/' ) ? home_url( $ev['link'] ) : $ev['link'];
+                $uit .= '<a class="' . esc_attr( $klassen ) . '" href="' . esc_url( $href ) . '"' . $stijl . '>' . $binnen . '</a>';
+            } else {
+                $uit .= '<div class="' . esc_attr( $klassen ) . '"' . $stijl . '>' . $binnen . '</div>';
+            }
+        }
+        return $uit . '</div>';
+    }
+
+    /**
+     * Verleden = vanaf de dag na de einddatum. Datums als "YYYY-MM-DD", dus
+     * een tekstvergelijking is genoeg; vandaag in de tijdzone van de site.
+     */
+    public static function is_verleden( $start, $eind, $vandaag = null ) {
+        $vandaag = null === $vandaag ? current_time( 'Y-m-d' ) : $vandaag;
+        $eind    = '' !== $eind ? $eind : $start;
+        return '' !== $eind && $vandaag > $eind;
+    }
+
+    /** "2026-11-11" → "11 NOV", zoals KZ-Event Blok het toont. */
+    private static function datum( $iso ) {
+        if ( ! preg_match( '/^\d{4}-(\d{2})-(\d{2})$/', $iso, $m ) ) {
+            return '';
+        }
+        return $m[2] . ' ' . self::MAANDEN[ (int) $m[1] - 1 ];
+    }
+
+    /** Voor redacteuren een HTML-commentaar waarom er niets staat; bezoekers zien niets. */
+    private static function uitleg( $reden ) {
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            return '';
+        }
+        return '<!-- KZ-Eventblok Lijst: ' . esc_html( $reden ) . ' -->';
+    }
+
+    // ------------------------------------------------------------------
+    // Ophalen
+    // ------------------------------------------------------------------
+
+    /**
+     * De lijst: uit de cache, anders vers uit Supabase, en als dat mislukt de
+     * laatste goede versie. Null als er nog nooit iets is opgehaald.
+     *
+     * @return array<int,array{titel:string,start:string,eind:string,link:string}>|null
+     */
+    public static function gegevens() {
+        $cache = get_transient( self::CACHE );
+        if ( is_array( $cache ) ) {
+            return $cache;
+        }
+
+        if ( get_transient( self::CACHE . '_fout' ) ) {
+            $laatst = get_option( self::OPTIE_LAATST );
+            return is_array( $laatst ) ? $laatst : null;
+        }
+
+        $vers = self::ophalen();
+        if ( is_array( $vers ) ) {
+            set_transient( self::CACHE, $vers, self::CACHE_SECONDEN );
+            update_option( self::OPTIE_LAATST, $vers, false );
+            return $vers;
+        }
+
+        $laatst = get_option( self::OPTIE_LAATST );
+        if ( is_array( $laatst ) ) {
+            set_transient( self::CACHE, $laatst, self::CACHE_SECONDEN );
+            return $laatst;
+        }
+        set_transient( self::CACHE . '_fout', 1, MINUTE_IN_SECONDS );
+        return null;
+    }
+
+    /** Leegt de cache, zodat het volgende bezoek vers ophaalt. */
+    public static function vergeet_cache() {
+        delete_transient( self::CACHE );
+        delete_transient( self::CACHE . '_fout' );
+    }
+
+    /** Roept eventblok_ophalen() aan; geeft de opgeschoonde lijst terug, of null bij een fout. */
+    public static function ophalen() {
+        $url     = untrailingslashit( (string) get_option( KZ_Link_In_Bio::OPTIE_URL, KZ_Link_In_Bio::STANDAARD_URL ) );
+        $sleutel = trim( (string) get_option( KZ_Link_In_Bio::OPTIE_SLEUTEL, '' ) );
+
+        if ( '' === $url || '' === $sleutel ) {
+            self::zet_status( false, 'Supabase-adres of anon-key ontbreekt (KZ Plugin → Link-In-Bio).' );
+            return null;
+        }
+
+        $antwoord = wp_remote_post(
+            $url . '/rest/v1/rpc/eventblok_ophalen',
+            array(
+                'timeout' => 3,
+                'headers' => array(
+                    'apikey'        => $sleutel,
+                    'Authorization' => 'Bearer ' . $sleutel,
+                    'Content-Type'  => 'application/json',
+                    'Accept'        => 'application/json',
+                ),
+                'body'    => '{}',
+            )
+        );
+
+        if ( is_wp_error( $antwoord ) ) {
+            self::zet_status( false, $antwoord->get_error_message() );
+            return null;
+        }
+        $code = wp_remote_retrieve_response_code( $antwoord );
+        $json = json_decode( wp_remote_retrieve_body( $antwoord ), true );
+        if ( 200 !== $code || ! is_array( $json ) ) {
+            $melding = is_array( $json ) && isset( $json['message'] ) ? $json['message'] : 'HTTP ' . $code;
+            self::zet_status( false, $melding );
+            return null;
+        }
+
+        $schoon = self::schoon( $json );
+        self::zet_status( true, count( $schoon ) . ' evenement(en) in het blok' );
+        return $schoon;
+    }
+
+    private static function zet_status( $ok, $melding ) {
+        update_option(
+            self::OPTIE_STATUS,
+            array(
+                'ok'      => (bool) $ok,
+                'melding' => (string) $melding,
+                'tijd'    => time(),
+            ),
+            false
+        );
+    }
+
+    /** Alleen geldige datums, een titel, en een https-adres of een pad op de site. */
+    private static function schoon( array $json ) {
+        $schoon = array();
+        foreach ( $json as $ev ) {
+            if ( ! is_array( $ev ) ) {
+                continue;
+            }
+            $titel = isset( $ev['titel'] ) && is_string( $ev['titel'] ) ? trim( sanitize_text_field( $ev['titel'] ) ) : '';
+            $start = isset( $ev['start'] ) && is_string( $ev['start'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $ev['start'] ) ? $ev['start'] : '';
+            $eind  = isset( $ev['eind'] ) && is_string( $ev['eind'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $ev['eind'] ) ? $ev['eind'] : $start;
+            $link  = isset( $ev['link'] ) && is_string( $ev['link'] ) ? trim( $ev['link'] ) : '';
+            if ( '' === $titel || '' === $start ) {
+                continue;
+            }
+            if ( ! preg_match( '#^https://\S+$#i', $link ) && ! preg_match( '#^/\S*$#', $link ) ) {
+                $link = '';
+            }
+            $schoon[] = array(
+                'titel' => $titel,
+                'start' => $start,
+                'eind'  => $eind < $start ? $start : $eind,
+                'link'  => $link,
+            );
+        }
+        return $schoon;
+    }
+}

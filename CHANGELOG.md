@@ -233,3 +233,12 @@ draait eens per versie in plaats van bij elk beheerscherm.
 de datum van een evenement voorbij, dan staat er "Dit evenement is
 afgelopen" in plaats van de kaartenknop. Over middernacht ("21:00 - 02:00")
 telt de dag erna als einde. Nieuwe helper KZ_Evenementen::is_afgelopen().
+
+8.36.0: nieuw element KZ-Eventblok Lijst (shortcode kz_eventblok) — de
+hele lijst evenementen op de homepage als één element, in plaats van losse
+KZ-Event Blokken. Welke evenementen erin staan kies je in KZ-Studio
+(Website → EventBlok, uit de kalender in Toolbox → Evenementen); de plugin
+haalt ze op via eventblok_ophalen() (KZ-Studio-migratie 0068), met de
+koppeling van de Link-In-Bio. Zelfde opmaak als KZ-Event Blok; vanaf de dag
+na de einddatum lichtroze. Status en "nu opnieuw ophalen" onder KZ Plugin →
+EventBlok. Het oude KZ-Event Blok blijft ongewijzigd.
