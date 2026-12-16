@@ -242,3 +242,8 @@ haalt ze op via eventblok_ophalen() (KZ-Studio-migratie 0068), met de
 koppeling van de Link-In-Bio. Zelfde opmaak als KZ-Event Blok; vanaf de dag
 na de einddatum lichtroze. Status en "nu opnieuw ophalen" onder KZ Plugin →
 EventBlok. Het oude KZ-Event Blok blijft ongewijzigd.
+
+8.37.0: KZ-Hover Afbeelding wordt standaard even hoog als een KZ-Eventblok
+Lijst in dezelfde rij (van het eerste tot het laatste blok; op de telefoon,
+met de kolommen onder elkaar, niet). Nieuwe parameter eventblok_hoogte
+(aan/uit, standaard aan); zonder lijst in de rij verandert er niets.

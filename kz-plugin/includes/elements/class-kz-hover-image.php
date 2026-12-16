@@ -1,7 +1,12 @@
 <?php
 /**
  * KZ-Hover Afbeelding — shortcode [kz_hoverafbeelding]
- * Overgenomen uit KZ-Kraonige Zwaone Plugin 7.1, gedrag ongewijzigd.
+ * Overgenomen uit KZ-Kraonige Zwaone Plugin 7.1.
+ *
+ * Sinds 8.37.0: staat er in dezelfde rij een KZ-Eventblok Lijst, dan wordt de
+ * afbeelding standaard even hoog als die lijst (assets/js/kz-hover-hoogte.js).
+ * Uit te zetten met eventblok_hoogte="uit". Zonder lijst in de rij verandert
+ * er niets.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -69,6 +74,17 @@ class KZ_Element_Hover_Image {
                         'std'         => 'on',
                         'description' => 'Zet de standaard verticale marges (20px) aan of uit',
                     ),
+                    array(
+                        'type'        => 'dropdown',
+                        'heading'     => 'Hoogte gelijk aan EventBlok',
+                        'param_name'  => 'eventblok_hoogte',
+                        'value'       => array(
+                            'Aan' => 'aan',
+                            'Uit' => 'uit',
+                        ),
+                        'std'         => 'aan',
+                        'description' => 'Staat er in dezelfde rij een KZ-Eventblok Lijst, dan wordt de afbeelding even hoog als die lijst (op de telefoon niet). Zonder lijst in de rij geldt de breedte hierboven.',
+                    ),
                 ),
             )
         );
@@ -82,6 +98,7 @@ class KZ_Element_Hover_Image {
                 'width'   => '328',
                 'align'   => 'center',
                 'margins' => 'on',
+                'eventblok_hoogte' => 'aan',
             ),
             $atts,
             self::SHORTCODE
@@ -91,6 +108,7 @@ class KZ_Element_Hover_Image {
         $width    = absint( $atts['width'] );
         $align    = in_array( $atts['align'], array( 'left', 'center', 'right' ), true ) ? $atts['align'] : 'center';
         $margins  = ( 'off' === $atts['margins'] ) ? 'off' : 'on';
+        $naar_eventblok = ( 'uit' !== $atts['eventblok_hoogte'] );
 
         $link = KZ_Link_Helper::parse( $atts['link'] );
 
@@ -107,7 +125,12 @@ class KZ_Element_Hover_Image {
         $hover_styles = 'width:' . esc_attr( $width ) . 'px; margin: 0 auto;';
 
         $output  = '<div class="kz-hover-image-wrapper" style="' . esc_attr( $wrapper_styles ) . '">';
-        $output .= '<div class="KZ-HOVERAFBEELDING" style="' . esc_attr( $hover_styles ) . '">';
+        $extra = '';
+        if ( $naar_eventblok ) {
+            wp_enqueue_script( 'kz-hover-hoogte' );
+            $extra = ' data-kz-hoogte="eventblok" data-kz-breedte="' . esc_attr( $width . 'px' ) . '"';
+        }
+        $output .= '<div class="KZ-HOVERAFBEELDING" style="' . esc_attr( $hover_styles ) . '"' . $extra . '>';
 
         $has_link = ! empty( $link['href'] );
 
