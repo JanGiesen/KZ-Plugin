@@ -26,13 +26,17 @@ class KZ_Evenementen {
             self::POST_TYPE,
             array(
                 'labels'          => array(
-                    'name'          => __( 'Evenementen', 'kz-plugin' ),
-                    'singular_name' => __( 'Evenement', 'kz-plugin' ),
-                    'add_new_item'  => __( 'Nieuw evenement', 'kz-plugin' ),
-                    'edit_item'     => __( 'Evenement bewerken', 'kz-plugin' ),
-                    'all_items'     => __( 'Alle evenementen', 'kz-plugin' ),
+                    // Alleen de namen in wp-admin heten Tickets (net als Website →
+                    // Tickets in KZ-Studio); post type en rest_base blijven
+                    // kz-evenementen, want daar schrijft KZ-Studio naartoe.
+                    'name'          => __( 'Tickets', 'kz-plugin' ),
+                    'singular_name' => __( 'Ticket', 'kz-plugin' ),
+                    'menu_name'     => __( 'Tickets', 'kz-plugin' ),
+                    'add_new_item'  => __( 'Nieuw ticket', 'kz-plugin' ),
+                    'edit_item'     => __( 'Ticket bewerken', 'kz-plugin' ),
+                    'all_items'     => __( 'Alle tickets', 'kz-plugin' ),
                 ),
-                'description'     => __( 'Evenementen voor het overzicht op de ticketpagina. Beheer ze bij voorkeur in KZ-Studio; wijzigingen hier worden overschreven bij de volgende synchronisatie.', 'kz-plugin' ),
+                'description'     => __( 'Tickets voor het overzicht op de ticketpagina. Beheer ze bij voorkeur in KZ-Studio; wijzigingen hier worden overschreven bij de volgende synchronisatie.', 'kz-plugin' ),
                 'public'          => false,
                 'show_ui'         => true,
                 'show_in_menu'    => true,
