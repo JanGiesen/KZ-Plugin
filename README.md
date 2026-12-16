@@ -6,7 +6,7 @@ Deze repo bevat één plugin:
 
 | Map | Plugin | Doel |
 |---|---|---|
-| `kz-plugin/` | **KZ Plugin** | WPBakery-elementen: post carrousel, knop, event blok, header link, hover afbeelding, tab widget, KZ Vindt grid, ticket, recente galerijen, recente albums, winkel producten, evenement info, evenementen overzicht, motto, groeperingen, nieuws (+ post type `kz_evenement` voor KZ-Studio), en de Link-In-Bio-pagina op link.kraonigezwaone.nl |
+| `kz-plugin/` | **KZ Plugin** | WPBakery-elementen: post carrousel, knop, event blok, eventblok lijst, header link, hover afbeelding, tab widget, KZ Vindt grid, ticket, recente galerijen, recente albums, winkel producten, evenement info, evenementen overzicht, motto, groeperingen, nieuws (+ post type `kz_evenement` voor KZ-Studio), en de Link-In-Bio-pagina op link.kraonigezwaone.nl |
 
 KZ Plugin is de samenvoeging/opvolger van eerder losse plugins (KZ-Kraonige Zwaone Plugin 7.1, KZ Vindt, KZH Ticket Element). Alle shortcode-namen en parameters zijn ongewijzigd overgenomen zodat bestaande content op de site blijft werken. Bij activatie deactiveert hij automatisch de oude losse plugins (met een melding in het dashboard) om dubbele shortcode-registratie te voorkomen.
 
@@ -58,6 +58,10 @@ Sinds 8.32.0 is er naast **KZ-Recente Galerijen** (`[kz_recente_galerijen]`) het
 ## KZ-Motto
 
 Sinds 8.10.0 is er het element **KZ-Motto** (`[kz_motto variant="keuze" breedte="1000"]`), ter vervanging van het losse HTML-blok met `KZH_MOTTO.svg`. `variant` is `seizoen` (Seizoensmotto), `kraonig` (Kraonige Motto), `elfelf` (11e van de 11e-Motto) of `keuze` (standaard). Met `marge_boven` en `marge_onder` (in px, sinds 8.10.2) stel je de ruimte boven en onder in; standaard 40, `0` = geen marge. Welke .svg bij welk motto hoort en welke er bij Keuze getoond wordt, beheer je in **KZ-Studio → Website → Overig → Motto** (KZ-Studio-migratie `0042_website_motto.sql`). De plugin haalt dat op via de openbare functie `motto_ophalen()`, met hetzelfde Supabase-adres en dezelfde anon-key als de Link-In-Bio, hooguit eens per minuut; lukt het niet, dan blijft de laatste goede versie staan. Is er bij een motto nog niets gekoppeld, dan toont het element niets (redacteuren zien in de bron een HTML-commentaar met de reden). Onder **KZ Plugin → Motto** staat de status en een knop om meteen opnieuw op te halen.
+
+## KZ-Eventblok Lijst
+
+`[kz_eventblok]` (sinds 8.36.0) toont de evenementen die in **KZ-Studio → Website → EventBlok** zijn aangevinkt, op datum, als dezelfde blokken als KZ-Event Blok. Ze komen uit de evenementenkalender van KZ-Studio (Toolbox → Evenementen) via de openbare functie `eventblok_ophalen()` (KZ-Studio-migratie `0068_evenementenkalender.sql`), met het Supabase-adres en de anon-key van de Link-In-Bio; hooguit eens per minuut opgehaald, bij een storing de laatste goede versie. Vanaf de dag na de einddatum krijgt een blok de lichte variant (`is_verleden()`, gelijk aan `isVerleden()` in KZ-Studio `src/lib/kalender.ts`). Parameters: `margin_bottom` (ruimte tussen de blokken, standaard 10), `leeg_tekst`, `el_class`.
 
 ## KZ-Pagina
 

@@ -2,8 +2,8 @@
 /**
  * Plugin Name: KZ Plugin
  * Plugin URI: https://github.com/JanGiesen/KZ-Plugin
- * Description: WPBakery-elementen voor de Kraonige Zwaone website (carrousel, knop, event blok, header link, hover afbeelding, tab widget, KZ Vindt grid, ticket, recente galerijen, recente albums, evenement info, evenementen overzicht, motto, pagina, groeperingen, nieuws).
- * Version: 8.35.0
+ * Description: WPBakery-elementen voor de Kraonige Zwaone website (carrousel, knop, event blok, eventblok lijst, header link, hover afbeelding, tab widget, KZ Vindt grid, ticket, recente galerijen, recente albums, evenement info, evenementen overzicht, motto, pagina, groeperingen, nieuws).
+ * Version: 8.36.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Kraonige Zwaone
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Directe toegang niet toegestaan.
 }
 
-define( 'KZ_PLUGIN_VERSION', '8.35.0' );
+define( 'KZ_PLUGIN_VERSION', '8.36.0' );
 define( 'KZ_PLUGIN_FILE', __FILE__ );
 define( 'KZ_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KZ_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -40,6 +40,7 @@ class KZ_Plugin {
         'post_carousel'   => 'KZ_Element_Post_Carousel',
         'button'          => 'KZ_Element_Button',
         'eventhome_block' => 'KZ_Element_Eventhome_Block',
+        'eventblok'       => 'KZ_Element_Eventblok',
         'header_link'     => 'KZ_Element_Header_Link',
         'hover_image'     => 'KZ_Element_Hover_Image',
         'tab_widget'      => 'KZ_Element_Tab_Widget',
@@ -105,6 +106,7 @@ class KZ_Plugin {
         require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-post-carousel.php';
         require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-button.php';
         require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-eventhome-block.php';
+        require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-eventblok.php';
         require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-header-link.php';
         require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-hover-image.php';
         require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-tab-widget.php';
