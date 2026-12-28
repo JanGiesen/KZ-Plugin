@@ -41,6 +41,16 @@ class KZ_Woordenlijst {
         return trailingslashit( home_url( '/' . self::PAD ) );
     }
 
+    /**
+     * Het adres van de Edge Function woordvoorstel (KZ-Studio, 0079) voor het
+     * formulier. Leeg als de Supabase-koppeling niet is ingesteld: dan zijn de
+     * knoppen er niet.
+     */
+    public static function voorstel_url() {
+        $url = untrailingslashit( (string) get_option( KZ_Link_In_Bio::OPTIE_URL, KZ_Link_In_Bio::STANDAARD_URL ) );
+        return '' === $url ? '' : $url . '/functions/v1/woordvoorstel';
+    }
+
     /** Is dit een verzoek voor /woordenlijst (met of zonder slash)? */
     public static function is_verzoek() {
         $uri   = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
@@ -160,6 +170,9 @@ class KZ_Woordenlijst {
                 'woord'       => $woord,
                 'betekenis'   => isset( $w['betekenis'] ) && is_scalar( $w['betekenis'] ) ? trim( (string) $w['betekenis'] ) : '',
                 'toelichting' => isset( $w['toelichting'] ) && is_scalar( $w['toelichting'] ) ? trim( (string) $w['toelichting'] ) : '',
+                'lidwoord'    => isset( $w['lidwoord'] ) && is_scalar( $w['lidwoord'] ) ? trim( (string) $w['lidwoord'] ) : '',
+                'woordsoort'  => self::woordsoort_schoon( isset( $w['woordsoort'] ) && is_scalar( $w['woordsoort'] ) ? (string) $w['woordsoort'] : '' ),
+                'meervoud'    => isset( $w['meervoud'] ) && is_scalar( $w['meervoud'] ) ? trim( (string) $w['meervoud'] ) : '',
                 'categorie'   => isset( $w['categorie'] ) && is_scalar( $w['categorie'] ) ? trim( (string) $w['categorie'] ) : '',
                 'gewijzigd'   => isset( $w['gewijzigd'] ) && is_scalar( $w['gewijzigd'] ) ? (string) $w['gewijzigd'] : '',
             );
@@ -178,9 +191,36 @@ class KZ_Woordenlijst {
     // Woordenboekregels
     // ------------------------------------------------------------------
 
-    /** "'t Blèk" sorteert onder B: accenten en leestekens tellen niet mee. */
+    /**
+     * De woordsoorten met hun afkorting. Dezelfde lijst staat in KZ-Studio
+     * (src/lib/woordsoorten.ts) en in de check van de database (0080): houd ze gelijk.
+     */
+    public static function woordsoorten() {
+        return array(
+            'zelfstandig naamwoord' => 'znw.',
+            'werkwoord'             => 'ww.',
+            'bijvoeglijk naamwoord' => 'bnw.',
+            'bijwoord'              => 'bijw.',
+            'tussenwerpsel'         => 'tw.',
+            'uitdrukking'           => 'uitdr.',
+            'eigennaam'             => 'eigenn.',
+            'afkorting'             => 'afk.',
+        );
+    }
+
+    /** Alleen een bekende woordsoort komt door; anders leeg. */
+    private static function woordsoort_schoon( $soort ) {
+        $soort = trim( $soort );
+        return isset( self::woordsoorten()[ $soort ] ) ? $soort : '';
+    }
+
+    /**
+     * "'t Blèk" sorteert onder B en "De Krössel" onder K: een lidwoord vooraan,
+     * accenten en leestekens tellen niet mee.
+     */
     public static function sorteersleutel( $woord ) {
         $s = strtolower( remove_accents( $woord ) );
+        $s = preg_replace( "/^(?:de|het|een|'t|\x{2019}t|d'n|d\x{2019}n|'n|\x{2019}n)\s+/u", '', $s );
         $s = preg_replace( '/[^a-z0-9 ]+/', '', $s );
         return trim( (string) $s );
     }
@@ -198,7 +238,7 @@ class KZ_Woordenlijst {
 
     /** Zoektekst: kleine letters en zonder accenten, zodat "krossel" ook "Krössel" vindt. */
     private static function zoektekst( $w ) {
-        return strtolower( remove_accents( $w['woord'] . ' ' . $w['betekenis'] . ' ' . $w['toelichting'] . ' ' . $w['categorie'] ) );
+        return strtolower( remove_accents( $w['woord'] . ' ' . $w['betekenis'] . ' ' . $w['toelichting'] . ' ' . $w['categorie'] . ' ' . $w['meervoud'] . ' ' . $w['woordsoort'] ) );
     }
 
     /** Vaste woord van de dag: elke dag een ander woord met een betekenis. */
@@ -232,7 +272,8 @@ class KZ_Woordenlijst {
         $logo_w = KZ_PLUGIN_URL . 'assets/img/kz-logo-wit.svg';
         $url    = self::pagina_url();
         $titel  = 'Woordenlijst van de Kraonige Zwaone';
-        $omschr = 'Hoe schrijf je het ook alweer? Alle namen, woorden en dialect van de Kraonige Zwaone, van A tot Z.';
+        $omschr = 'Hoe schrijf je het ook alweer? Alle kraonige termen en Huissense woorden en een boel dialect';
+        $voorstel_url = self::voorstel_url();
 
         // Groeperen per letter, en de categorieën bijhouden.
         $perletter  = array();
@@ -292,7 +333,10 @@ class KZ_Woordenlijst {
   <div class="kzd-binnen">
     <img class="kzd-logo" src="<?php echo esc_url( $logo_w ); ?>" alt="De Kraonige Zwaone" width="110" height="130">
     <?php echo self::kop( 'Woordenlijst', 'kzd-h--xxl', 'h1' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-    <p class="kzd-lead" style="font-size:24px;font-weight:600">Hoe schrijf je het ook alweer? Alle namen, woorden en dialect van de Kraonige Zwaone, van A tot Z.</p>
+    <p class="kzd-lead" style="font-size:24px;font-weight:600">Hoe schrijf je het ook alweer? Alle kraonige termen en Huissense woorden en een boel dialect</p>
+    <?php if ( '' !== $voorstel_url && $aantal > 0 ) : ?>
+    <p class="kzw-heroknop"><button type="button" class="kzd-knop kzd-knop--uit kzw-open" data-voorstel=""><span>Stel een wijziging of nieuw woord voor</span></button></p>
+    <?php endif; ?>
   </div>
 </header>
 
@@ -345,17 +389,64 @@ class KZ_Woordenlijst {
     <dl class="kzw-lijst">
     <?php foreach ( $perletter[ $l ] as $w ) : ?>
       <div class="kzw-woord" id="<?php echo esc_attr( 'w-' . sanitize_title( $w['woord'] ) ); ?>" data-cat="<?php echo esc_attr( $w['categorie'] ); ?>" data-zoek="<?php echo esc_attr( self::zoektekst( $w ) ); ?>">
-        <dt><a href="#<?php echo esc_attr( 'w-' . sanitize_title( $w['woord'] ) ); ?>"><?php echo esc_html( $w['woord'] ); ?></a><?php if ( '' !== $w['categorie'] ) : ?> <span class="kzw-cat"><?php echo esc_html( $w['categorie'] ); ?></span><?php endif; ?></dt>
+        <?php
+        $gram = array();
+        if ( '' !== $w['lidwoord'] ) {
+            $gram[] = $w['lidwoord'];
+        }
+        if ( '' !== $w['woordsoort'] ) {
+            $gram[] = self::woordsoorten()[ $w['woordsoort'] ];
+        }
+        ?>
+        <dt><a href="#<?php echo esc_attr( 'w-' . sanitize_title( $w['woord'] ) ); ?>"><?php echo esc_html( $w['woord'] ); ?></a><?php if ( $gram ) : ?> <span class="kzw-gram"<?php echo '' !== $w['woordsoort'] ? ' title="' . esc_attr( $w['woordsoort'] ) . '"' : ''; ?>><?php echo esc_html( implode( ' · ', $gram ) ); ?></span><?php endif; ?><?php if ( '' !== $w['categorie'] ) : ?> <span class="kzw-cat"><?php echo esc_html( $w['categorie'] ); ?></span><?php endif; ?></dt>
+        <?php if ( '' !== $w['meervoud'] ) : ?><dd class="kzw-meervoud">meervoud: <?php echo esc_html( $w['meervoud'] ); ?></dd><?php endif; ?>
         <?php if ( '' !== $w['betekenis'] ) : ?><dd class="kzw-betekenis"><?php echo esc_html( $w['betekenis'] ); ?></dd><?php endif; ?>
         <?php if ( '' !== $w['toelichting'] ) : ?><dd class="kzw-toelichting"><?php echo esc_html( $w['toelichting'] ); ?></dd><?php endif; ?>
+        <?php if ( '' !== $voorstel_url ) : ?><dd class="kzw-voorstel"><button type="button" class="kzw-link kzw-open" data-voorstel="<?php echo esc_attr( $w['woord'] ); ?>">Wijziging voorstellen</button></dd><?php endif; ?>
       </div>
     <?php endforeach; ?>
     </dl>
   </section>
 <?php endforeach; ?>
-  <p class="kzw-leeg" id="kzw-leeg" hidden>Dit woord staat er (nog) niet in. Zoek je iets anders, of bekijk alle woorden.</p>
+  <p class="kzw-leeg" id="kzw-leeg" hidden>Dit woord staat er (nog) niet in. Zoek je iets anders, of bekijk alle woorden.<?php if ( '' !== $voorstel_url ) : ?> <button type="button" class="kzw-link kzw-open" id="kzw-leeg-knop" data-voorstel="">Stel het voor</button><?php endif; ?></p>
+  <?php if ( '' !== $voorstel_url ) : ?>
+  <div class="kzw-mis">
+    <?php echo self::kop( 'Mis je een woord?', 'kzd-h--l', 'h2' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+    <p>Staat er iets niet in, of klopt iets niet? Laat het ons weten. Het team kijkt ernaar en past de woordenlijst aan.</p>
+    <button type="button" class="kzd-knop kzw-open" data-voorstel=""><span>Stel een wijziging of nieuw woord voor</span></button>
+  </div>
+  <?php endif; ?>
 </div></div>
 </main>
+
+<?php if ( '' !== $voorstel_url ) : ?>
+<dialog class="kzw-dialoog" id="kzw-dialoog" aria-labelledby="kzw-dialoog-titel" data-url="<?php echo esc_url( $voorstel_url ); ?>">
+  <form method="dialog" class="kzw-form" id="kzw-form" novalidate>
+    <h2 class="kzw-dialoog__titel" id="kzw-dialoog-titel">Stel een wijziging of nieuw woord voor</h2>
+    <div class="kzw-gedaan" id="kzw-gedaan" hidden>
+      <p><strong>Dank je wel!</strong> Je voorstel is binnen. Het team kijkt ernaar. Er verandert niets vanzelf in de woordenlijst.</p>
+      <p><button type="button" class="kzd-knop" id="kzw-sluit-klaar"><span>Sluiten</span></button></p>
+    </div>
+    <div id="kzw-velden">
+      <label for="kzw-woord">Over welk woord gaat het? <small>(leeg laten bij een nieuw woord kan ook)</small></label>
+      <input id="kzw-woord" name="woord" type="text" maxlength="120" autocomplete="off">
+      <label for="kzw-voorstel">Wat stel je voor? <small>(verplicht)</small></label>
+      <textarea id="kzw-voorstel" name="voorstel" rows="5" maxlength="1000" required></textarea>
+      <label for="kzw-naam">Je naam <small>(mag leeg)</small></label>
+      <input id="kzw-naam" name="naam" type="text" maxlength="80" autocomplete="name">
+      <label for="kzw-contact">Hoe kunnen we je bereiken? <small>(mag leeg, alleen als je een reactie wilt)</small></label>
+      <input id="kzw-contact" name="contact" type="text" maxlength="120" autocomplete="email">
+      <div class="kzw-val" aria-hidden="true"><label for="kzw-website">Laat dit veld leeg</label><input id="kzw-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="kzw-uitleg">Je voorstel komt in de chat van het team van de Kraonige Zwaone. We bewaren niets anders van je dan wat je hier invult.</p>
+      <p class="kzw-fout" id="kzw-fout" role="alert" hidden></p>
+      <div class="kzw-knoppen">
+        <button type="submit" class="kzd-knop" id="kzw-verstuur"><span>Versturen</span></button>
+        <button type="button" class="kzd-knop kzd-knop--uit" id="kzw-annuleer"><span>Annuleren</span></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<?php endif; ?>
 
 <?php else : ?>
 <main>
@@ -375,6 +466,14 @@ class KZ_Woordenlijst {
 
 <script>
 (function () {
+  // Een versmalde knoptekst behoudt zijn oude breedte: haal die 20% weg (zoals op /design).
+  function krap() {
+    Array.prototype.forEach.call(document.querySelectorAll('.kzd-knop span'), function (el) {
+      el.style.marginRight = '-' + (el.offsetWidth * 0.2) + 'px';
+    });
+  }
+  krap();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(krap); }
   var zoek = document.getElementById('kzw-zoek');
   if (!zoek) { return; }
   var balk = document.getElementById('kzw-balk');
@@ -453,6 +552,79 @@ class KZ_Woordenlijst {
   }
   window.addEventListener('hashchange', markeer);
   markeer();
+
+  // Voorstellen: een formulier in een venster, rechtstreeks naar KZ-Studio.
+  var dialoog = document.getElementById('kzw-dialoog');
+  if (dialoog && typeof dialoog.showModal === 'function') {
+    var form = document.getElementById('kzw-form');
+    var velden = document.getElementById('kzw-velden');
+    var gedaan = document.getElementById('kzw-gedaan');
+    var fout = document.getElementById('kzw-fout');
+    var verstuur = document.getElementById('kzw-verstuur');
+    var geopend = 0;
+    var herstel = null;
+
+    function open(woord) {
+      form.reset();
+      document.getElementById('kzw-woord').value = woord || '';
+      velden.hidden = false; gedaan.hidden = true; fout.hidden = true; fout.textContent = '';
+      verstuur.disabled = false;
+      geopend = Date.now();
+      herstel = document.activeElement;
+      dialoog.showModal();
+      document.getElementById(woord ? 'kzw-voorstel' : 'kzw-woord').focus();
+    }
+    function sluit() { dialoog.close(); if (herstel && herstel.focus) { herstel.focus(); } }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.kzw-open'), function (knop) {
+      knop.addEventListener('click', function () {
+        var woord = knop.getAttribute('data-voorstel') || '';
+        if (!woord && knop.id === 'kzw-leeg-knop') { woord = zoek.value.trim(); }
+        open(woord);
+      });
+    });
+    document.getElementById('kzw-annuleer').addEventListener('click', sluit);
+    document.getElementById('kzw-sluit-klaar').addEventListener('click', sluit);
+    // Een klik naast het venster sluit het.
+    dialoog.addEventListener('click', function (e) { if (e.target === dialoog) { sluit(); } });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      fout.hidden = true;
+      var tekst = document.getElementById('kzw-voorstel').value.trim();
+      if (tekst.length < 5) {
+        fout.textContent = 'Vertel kort wat je voorstelt.'; fout.hidden = false;
+        document.getElementById('kzw-voorstel').focus();
+        return;
+      }
+      verstuur.disabled = true;
+      fetch(dialoog.getAttribute('data-url'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          woord: document.getElementById('kzw-woord').value,
+          voorstel: tekst,
+          naam: document.getElementById('kzw-naam').value,
+          contact: document.getElementById('kzw-contact').value,
+          website: document.getElementById('kzw-website').value,
+          t: geopend
+        })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        if (res.ok && res.j.ok) {
+          velden.hidden = true; gedaan.hidden = false;
+          document.getElementById('kzw-sluit-klaar').focus();
+        } else {
+          fout.textContent = res.j.fout || 'Het versturen lukt nu even niet. Probeer het later nog eens.';
+          fout.hidden = false; verstuur.disabled = false;
+        }
+      }).catch(function () {
+        fout.textContent = 'Het versturen lukt nu even niet. Controleer je verbinding en probeer het nog eens.';
+        fout.hidden = false; verstuur.disabled = false;
+      });
+    });
+  }
 })();
 </script>
 </body>
