@@ -428,16 +428,16 @@ class KZ_Designgids {
     </div>
 
     <?php echo self::kop( 'Zo staat het op een post', 'kzd-h--l kzd-subkop' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-    <p class="kzd-tekst" style="margin:0 0 22px">Op een post zijn de witte balken met rode tekst contrastkoppen: de categorie-kop rechtsboven en de verwijs-footer linksonder. De grote kop zelf is wit op het rode vlak. Een post is 1080 bij 1350 pixels, een story 1080 bij 1920.</p>
+    <p class="kzd-tekst" style="margin:0 0 22px">Op een post zijn de witte balken met rode tekst contrastkoppen: de categorie-kop rechtsboven (rechts uitgelijnd) en de verwijs-footer linksonder (links uitgelijnd), allebei 83 px hoog met 74 px marge opzij en 40 px boven of onder. De grote kop zelf is wit op het rode vlak. Een post is 1080 bij 1350 pixels, een story 1080 bij 1920.</p>
     <figure class="kzd-post" aria-label="Schematische post met categorie-kop, kop en verwijs-footer">
       <div class="kzd-post__hoek"></div>
-      <img class="kzd-post__logo" src="<?php echo esc_url( $logo_r ); ?>" alt="" width="80" height="95">
-      <div class="kzd-post__beeld"></div><span class="kzd-post__foto">foto</span>
-      <div class="kzd-post__bar">Categorie</div>
-      <p class="kzd-post__kop">Huusse' Helau!</p>
-      <div class="kzd-post__footer">kraonigezwaone.nl</div>
+      <div class="kzd-post__beeld"></div>
+      <img class="kzd-post__logo" src="<?php echo esc_url( $logo_r ); ?>" alt="" width="220" height="261">
+      <div class="kzd-post__bar kzd-post__bar--cat">Pronkzitting</div>
+      <p class="kzd-post__kop"><span>Kom</span><span>feesten</span></p>
+      <div class="kzd-post__bar kzd-post__bar--verwijs">kraonigezwaone.nl</div>
     </figure>
-    <p class="kzd-bijschrift">Schematisch. De echte maten staan in de gids voor AI hieronder.</p>
+    <p class="kzd-bijschrift">Op schaal, volgens de echte opbouw van een post: de witte hoek rechtsonder is voor beeld, de kop staat met de schuine stap (elke regel begint een regelhoogte verder naar links dan de regel erboven).</p>
   </div></div>
 </section>
 

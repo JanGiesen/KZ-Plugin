@@ -272,3 +272,4 @@ kleine weergave, ook in de zip. Het balkmotief-voorbeeld is breder, en op
 schermen vanaf 1500 px staat links een meelopend spoorboekje met de
 hoofdstukken. De regels "de balk heeft nooit een zichtbaar begin of einde" en
 "filled voor kleine weergave" staan ook in ai.md. De voet noemt Jan en de website.
+De schematische post bij Contrastkoppen volgt nu de echte opbouw van een post (maten en uitlijning uit het design system): categorie-kop rechts, verwijs-footer links, de kop met de schuine stap en de witte beeldhoek rechtsonder.
