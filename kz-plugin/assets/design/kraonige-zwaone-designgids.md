@@ -2,14 +2,14 @@
 
 Dit bestand is bedoeld om aan een AI-assistent te geven (of zelf te lezen) voordat je iets ontwerpt of schrijft voor **Stichting Huissens Carnavalsgezelschap de Kraonige Zwaone** (KZH), een carnavalsgezelschap uit Huissen. De uitroep is "Huusse' Helau!". De mooie versie van deze gids staat op https://kraonigezwaone.nl/design/.
 
-Houd je aan alles hieronder. Bij twijfel: kies de strengste lezing, of vraag het de vereniging. Verzin geen eigen variant.
+Rood en wit zijn de hoofdkleuren; zwart en grijs spelen een bijrol. Houd je aan alles hieronder. Bij twijfel: kies de strengste lezing, of vraag het de vereniging. Verzin geen eigen variant.
 
 ## 1. Kleuren
 
 | Naam | Hex | Gebruik |
 |---|---|---|
-| Rood | `#E83F35` | Primair. Vlakken, koppen, randen, het balkmotief. |
-| Wit | `#FFFFFF` | Primair. Achtergrond, en tekst of logo op rood. |
+| Rood | `#E83F35` | Hoofdkleur, de belangrijkste. Vlakken, koppen, randen, het balkmotief. |
+| Wit | `#FFFFFF` | Hoofdkleur, de belangrijkste. Achtergrond, en tekst of logo op rood. |
 | Zwart | `#111111` | Secundair. Alleen incidenteel voor lopende tekst op wit, en voor haarlijnranden. Nooit als vlak. |
 | Grijs | `#767676` | Alleen voor ingetogen gevallen: een In memoriam, daar ook als volledige achtergrond met witte tekst. Niet als algemene neutrale kleur. |
 
@@ -106,8 +106,8 @@ Op een post staan de contrastkoppen als witte balken met rode tekst: de categori
 ## 4. Logo en balkmotief
 
 - Hoofdlogo: de rode versie op wit, de witte versie op rood. Dit is de standaardweergave. Rek het logo nooit uit en kleur het niet om.
-- Kleine formaten, waar de lijnen dichtlopen: de gevulde varianten (filled). Die zitten in de download van de gids niet; vraag ze aan bij de vereniging.
-- Het merk heeft een terugkerend **balkmotief**: een rode diagonale balk onder precies 45 graden, als achtergrond, kader of hoekaccent. Niet in een andere hoek, niet in een andere kleur, en niet als versiering zonder functie.
+- Kleine formaten, waar de lijnen van het hoofdlogo dichtlopen: de gevulde variant (filled), ook in rood op wit en wit op rood. In de download staan ze als `logo/KZH_LOGO_FILLED.svg` (rood) en `logo/KZH_LOGO_WHITE.svg` (wit); het hoofdlogo is `logo/KZH_LOGO_ROOD.svg` en `logo/KZH_LOGO_WIT.svg`.
+- Het merk heeft een terugkerend **balkmotief**: een rode diagonale balk onder precies 45 graden, als achtergrond, kader of hoekaccent. **De balk heeft nooit een zichtbaar begin of einde**: hij loopt aan beide kanten voorbij de rand van het vlak door, dus laat hem altijd buiten het ontwerp beginnen en eindigen. Niet in een andere hoek, niet in een andere kleur, en niet als versiering zonder functie.
 - Er zijn drie vaste begrippen die je niet door elkaar haalt: het **motto** wisselt elk seizoen (dit seizoen "Kraonig! Korter kan nie'!"), de **uitroep** is altijd "Huusse' Helau!" (zonder apostrof achter Helau) en de **slagzin** is de Latijnse spreuk "Hussiae stultorum infinitus est numerus".
 
 ## 5. Posts voor social media
