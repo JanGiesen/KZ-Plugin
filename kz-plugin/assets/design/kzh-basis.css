@@ -8,7 +8,7 @@
   /* Kleuren */
   --kzh-red: #e83f35;          /* primair */
   --kzh-white: #ffffff;        /* primair */
-  --kzh-black: #111111;        /* secundair: alleen incidenteel voor tekst, nooit een vlak */
+  --kzh-black: #111111;        /* secundair: alleen incidenteel voor lopende tekst op wit, nooit een vlak */
   --kzh-gray-mourning: #767676;/* alleen voor een In memoriam */
   --kzh-red-dark: #b82a22;     /* hover */
   --kzh-red-darker: #8f1f19;   /* actief */
@@ -77,4 +77,13 @@ body { font-family: var(--font-body); font-size: 18px; line-height: 1.35; color:
   height: 24px;
   background: var(--kzh-red);
   transform: rotate(-45deg);
+}
+
+/* Het eigen KZH-lettertype heeft de 80% al ingebakken: NIET nog eens scaleX(.8).
+   Letterafstand: ongeveer -0.075em geeft dezelfde breedte als de website-kop. */
+.kzh-heading-h80 {
+  font-family: "KZH_RobConBold_H80", Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
 }

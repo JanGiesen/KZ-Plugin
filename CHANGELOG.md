@@ -274,3 +274,18 @@ hoofdstukken. De regels "de balk heeft nooit een zichtbaar begin of einde" en
 "filled voor kleine weergave" staan ook in ai.md. De voet noemt Jan en de website.
 De schematische post bij Contrastkoppen volgt nu de echte opbouw van een post (maten en uitlijning uit het design system): categorie-kop rechts, verwijs-footer links, de kop met de schuine stap en de witte beeldhoek rechtsonder.
 De balk bovenaan is nog eens twee keer zo breed. Het spoorboekje is lichter: geen kader meer, maar een dunne lijn met ruitjes (onder 45 graden, zoals het balkmotief) en het huidige hoofdstuk als contrastkop. Elke halte past zich aan de ondergrond aan: wit op een rode band, rood en zwart op wit.
+
+8.40.0: Designgids: lettertypen om te downloaden (hoofdstuk Lettertypen). Drie
+zips met de licentietekst erbij: ons eigen KZH Roboto Condensed H80 Bold (.otf,
+Roboto Condensed Bold met de 80% breedte er al in gebakken), Roboto Condensed
+Bold en Work Sans (Regular, Medium, SemiBold). Overal staat duidelijk dat het
+KZH-bestand niet nog eens versmald mag worden (anders 64%), en dat de
+letterafstand van -0,04 em er niet in zit (ongeveer -0,075 em geeft dezelfde
+breedte als de website). De zip met de gids bevat nu ook de map lettertypen/.
+De tekst bij de rode schaal is Jans eigen formulering geworden: voor hover,
+actieve status en subtiele achtergronden waar je echt niet uitkomt met twee of
+drie kleuren, niet voor posts, brieven, posters etc. Ook in ai.md.
+Adressen: /design/kzh-robotocondensed-h80.zip, /design/roboto-condensed.zip en
+/design/work-sans.zip. Roboto Condensed is van Google (Apache 2.0), Work Sans
+valt onder de SIL Open Font License 1.1.
+De omschrijvingen bij de vier kleuren zijn Jans eigen tekst: Rood en Wit "Tekst, elementen, achtergrond"; Zwart "Alleen incidenteel voor lopende tekst op wit. Nooit als vlak."; Grijs "Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond ter vervanging van rood, met witte tekst." Ook in ai.md.

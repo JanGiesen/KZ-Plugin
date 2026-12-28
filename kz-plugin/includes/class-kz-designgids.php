@@ -8,7 +8,8 @@
  *
  *   /design/               de gids als pagina, voor ontwerpers
  *   /design/ai.md          dezelfde regels als platte tekst, om aan een AI te geven
- *   /design/kzh-designgids.zip  de download (de tekst, kzh-basis.css en de logo's)
+ *   /design/kzh-designgids.zip  de download (de tekst, kzh-basis.css, de logo's en de lettertypen)
+ *   /design/<lettertype>.zip    een lettertype met zijn licentie (zie LETTERTYPEN)
  *
  * De tekst voor de AI en de download staan in assets/design/. De pagina is een
  * kopie van dezelfde regels in mooie vorm: wijzig je het ene, doe het andere ook.
@@ -24,6 +25,35 @@ class KZ_Designgids {
     const PAD     = 'design';
     const MD      = 'kraonige-zwaone-designgids.md';
     const ZIPNAAM = 'kzh-designgids.zip';
+
+    /**
+     * De lettertypen als losse download, elk met zijn licentietekst erbij.
+     * zipnaam => bestanden (naam in de zip => pad onder assets/design/fonts/).
+     * Het KZH-lettertype is Roboto Condensed Bold met de 80% er al in gebakken.
+     */
+    public static function lettertypen() {
+        return array(
+            'kzh-robotocondensed-h80.zip' => array(
+                'KZH_RobotoCondensed_H80_Bold.otf'     => 'KZH_RobotoCondensed_H80_Bold.otf',
+                'LEES-MIJ-KZH-lettertype.txt'          => 'LICENSE-KZH-RobotoCondensed-H80.txt',
+                'LICENSE-Apache-2.0.txt'               => 'LICENSE-Apache-2.0.txt',
+            ),
+            'roboto-condensed.zip'        => array(
+                'RobotoCondensed-Bold.ttf'             => 'RobotoCondensed-Bold.ttf',
+                'LICENSE-Apache-2.0.txt'               => 'LICENSE-Apache-2.0.txt',
+            ),
+            'work-sans.zip'               => array(
+                'WorkSans-Regular.ttf'                 => 'WorkSans-Regular.ttf',
+                'WorkSans-Medium.ttf'                  => 'WorkSans-Medium.ttf',
+                'WorkSans-SemiBold.ttf'                => 'WorkSans-SemiBold.ttf',
+                'LICENSE-WorkSans-OFL.txt'             => 'LICENSE-WorkSans-OFL.txt',
+            ),
+        );
+    }
+
+    public static function lettertype_url( $zipnaam ) {
+        return self::pagina_url() . $zipnaam;
+    }
 
     public static function init() {
         // Net als de Link-In-Bio vóór de canonieke redirect van WordPress.
@@ -67,6 +97,9 @@ class KZ_Designgids {
             if ( self::ZIPNAAM === $rest ) {
                 return self::ZIPNAAM;
             }
+            if ( isset( self::lettertypen()[ $rest ] ) ) {
+                return $rest;
+            }
         }
         return null;
     }
@@ -86,6 +119,13 @@ class KZ_Designgids {
         }
         if ( self::ZIPNAAM === $onderdeel ) {
             self::stuur_zip( 'HEAD' === $methode );
+        }
+        if ( isset( self::lettertypen()[ $onderdeel ] ) ) {
+            $fonts = array();
+            foreach ( self::lettertypen()[ $onderdeel ] as $naam => $bestand ) {
+                $fonts[ $naam ] = KZ_PLUGIN_PATH . 'assets/design/fonts/' . $bestand;
+            }
+            self::bouw_zip( $onderdeel, $fonts, 'HEAD' === $methode, self::pagina_url() );
         }
 
         status_header( 200 );
@@ -127,17 +167,27 @@ class KZ_Designgids {
             'logo/KZH_LOGO_FILLED.svg' => $img . 'kz-logo-filled-rood.svg',
             'logo/KZH_LOGO_WHITE.svg'  => $img . 'kz-logo-filled-wit.svg',
         );
+        // Alle lettertypen met hun licenties, elk bestand één keer.
+        foreach ( self::lettertypen() as $lijst ) {
+            foreach ( $lijst as $naam => $bestand ) {
+                $files[ 'lettertypen/' . $naam ] = $dir . 'fonts/' . $bestand;
+            }
+        }
+        self::bouw_zip( self::ZIPNAAM, $files, $alleen_kop, self::md_url() );
+    }
 
+    /** Bouwt een zip van naam => pad en stuurt hem. Zonder ZipArchive: terug naar $terugval. */
+    private static function bouw_zip( $zipnaam, $files, $alleen_kop, $terugval ) {
         if ( ! class_exists( 'ZipArchive' ) ) {
             // Geen zip-ondersteuning op de server: dan tenminste de tekst.
-            wp_safe_redirect( self::md_url(), 302 );
+            wp_safe_redirect( $terugval, 302 );
             exit;
         }
 
-        $tmp = wp_tempnam( self::ZIPNAAM );
+        $tmp = wp_tempnam( $zipnaam );
         $zip = new ZipArchive();
         if ( ! $tmp || true !== $zip->open( $tmp, ZipArchive::OVERWRITE ) ) {
-            wp_safe_redirect( self::md_url(), 302 );
+            wp_safe_redirect( $terugval, 302 );
             exit;
         }
         foreach ( $files as $naam => $pad ) {
@@ -149,7 +199,7 @@ class KZ_Designgids {
 
         status_header( 200 );
         header( 'Content-Type: application/zip' );
-        header( 'Content-Disposition: attachment; filename="' . self::ZIPNAAM . '"' );
+        header( 'Content-Disposition: attachment; filename="' . $zipnaam . '"' );
         header( 'Content-Length: ' . filesize( $tmp ) );
         header( 'Cache-Control: public, max-age=300' );
         header_remove( 'Expires' );
@@ -250,25 +300,25 @@ class KZ_Designgids {
         <span class="kzd-kleur__rol">Hoofdkleur</span>
         <div><span class="kzd-kleur__naam">Rood</span>
           <dl><dt>HEX</dt><dd>#E83F35</dd><dt>RGB</dt><dd>232, 63, 53</dd></dl>
-          <p>Vlakken, koppen, randen en het balkmotief.</p></div>
+          <p>Tekst, elementen, achtergrond.</p></div>
       </div>
       <div class="kzd-kleur kzd-kleur--wit kzd-kleur--groot">
         <span class="kzd-kleur__rol">Hoofdkleur</span>
         <div><span class="kzd-kleur__naam" style="color:var(--rood)">Wit</span>
           <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255, 255, 255</dd></dl>
-          <p>Achtergrond, en tekst of logo op rood.</p></div>
+          <p>Tekst, elementen, achtergrond.</p></div>
       </div>
       <div class="kzd-kleur kzd-kleur--zwart">
         <span class="kzd-kleur__rol">Secundair</span>
         <div><span class="kzd-kleur__naam">Zwart</span>
           <dl><dt>HEX</dt><dd>#111111</dd><dt>RGB</dt><dd>17, 17, 17</dd></dl>
-          <p>Alleen incidenteel voor lopende tekst op wit, en voor haarlijnranden. Nooit als vlak.</p></div>
+          <p>Alleen incidenteel voor lopende tekst op wit. Nooit als vlak.</p></div>
       </div>
       <div class="kzd-kleur kzd-kleur--grijs">
         <span class="kzd-kleur__rol">Alleen In memoriam</span>
         <div><span class="kzd-kleur__naam">Grijs</span>
           <dl><dt>HEX</dt><dd>#767676</dd><dt>RGB</dt><dd>118, 118, 118</dd></dl>
-          <p>Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond, met witte tekst.</p></div>
+          <p>Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond ter vervanging van rood, met witte tekst.</p></div>
       </div>
     </div>
     <div class="kzd-schaal">
@@ -276,7 +326,7 @@ class KZ_Designgids {
       <div class="kzd-trap" style="background:var(--rood-donkerder);color:var(--wit)"><b>Rood donkerder</b>#8F1F19<br>Ingedrukt</div>
       <div class="kzd-trap" style="background:var(--rood-licht)"><b>Rood licht</b>#F4A19C<br>Hover op wit</div>
       <div class="kzd-trap" style="background:var(--rood-tint)"><b>Rood tint</b>#FCECEB<br>Subtiele achtergrond</div>
-      <div class="kzd-trap"><b>Alleen voor schermen</b>De rode schaal is voor hover, actieve status en subtiele achtergronden. Niet voor posts.</div>
+      <div class="kzd-trap"><b>Rode schaal</b>De rode schaal is voor hover, actieve status en subtiele achtergronden waar je echt niet uitkomt met twee of drie kleuren. Niet voor posts, brieven, posters etc.</div>
     </div>
 
     <?php echo self::kop( 'Zo combineer je ze', 'kzd-h--l kzd-subkop' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -324,7 +374,7 @@ class KZ_Designgids {
         <ul>
           <li>Altijd hoofdletters</li>
           <li>Letterafstand -0,04 em</li>
-          <li>Altijd versmald naar 80% breedte</li>
+          <li>Altijd versmald naar 80% breedte (in ons eigen KZH-bestand zit dat al ingebakken)</li>
         </ul>
       </div>
       <div class="kzd-letter kzd-letter--body">
@@ -337,6 +387,27 @@ class KZ_Designgids {
           <li>Regular voor tekst, SemiBold voor nadruk</li>
           <li>Wordt nooit versmald</li>
         </ul>
+      </div>
+    </div>
+
+    <?php echo self::kop( 'Lettertypen downloaden', 'kzd-h--l kzd-subkop' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+    <p class="kzd-tekst" style="margin:0 0 20px">Installeer ze op je computer om ze in Affinity, Figma, Canva of Word te gebruiken. In elke zip zit de licentietekst. Alle drie zijn gratis te gebruiken en te delen.</p>
+    <div class="kzd-fontdl">
+      <div class="kzd-fontdl__item kzd-fontdl__item--kzh">
+        <b>KZH Roboto Condensed H80 Bold</b>
+        <p>Onze eigen versie van Roboto Condensed Bold, met de 80% breedte er al in gebakken (.otf). Gebruik dit bestand voor koppen als je programma letters niet kan versmallen.</p>
+        <p class="kzd-fontdl__let"><b>Let op:</b> maak hem niet nog eens 80% smaller. Dan kom je op 64% en klopt de kop niet meer. De letterafstand van -0,04 em zit er niet in: zet die op ongeveer -0,075 em (in Affinity, Figma of Canva: -75) om even breed uit te komen als de website.</p>
+        <a class="kzd-knop" href="<?php echo esc_url( self::lettertype_url( 'kzh-robotocondensed-h80.zip' ) ); ?>" download><span>Download KZH-lettertype</span></a>
+      </div>
+      <div class="kzd-fontdl__item">
+        <b>Roboto Condensed Bold</b>
+        <p>Het gewone lettertype voor koppen (.ttf). Deze moet je zelf nog versmallen naar 80%. Gebruik dit in een website, daar doet de CSS het.</p>
+        <a class="kzd-knop kzd-knop--uit" href="<?php echo esc_url( self::lettertype_url( 'roboto-condensed.zip' ) ); ?>" download><span>Download Roboto Condensed</span></a>
+      </div>
+      <div class="kzd-fontdl__item">
+        <b>Work Sans</b>
+        <p>Voor lopende tekst: Regular, Medium en SemiBold (.ttf). Wordt nooit versmald.</p>
+        <a class="kzd-knop kzd-knop--uit" href="<?php echo esc_url( self::lettertype_url( 'work-sans.zip' ) ); ?>" download><span>Download Work Sans</span></a>
       </div>
     </div>
 
@@ -357,6 +428,7 @@ class KZ_Designgids {
 
     <?php echo self::kop( 'De 80%-regel', 'kzd-h--l kzd-subkop' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     <p class="kzd-tekst">Roboto Condensed is van zichzelf al smal, maar dat is niet genoeg: elke kop gaat daarna nog horizontaal naar 80% van zijn breedte. De hoogte blijft gelijk. Dit geldt overal waar je Roboto Condensed gebruikt: koppen, posts, knoppen, labels, data en tijden. Maak een kop dus niet smaller met een kleinere letter of krappere letterafstand.</p>
+    <p class="kzd-tekst"><b>Gebruik je ons eigen KZH-lettertype (H80)? Dan is die 80% al gedaan. Versmal hem niet nog eens, want dan wordt hij 64%.</b></p>
     <div class="kzd-vergelijk">
       <div class="kzd-vak"><span class="woord woord--smal">Pronkzitting</span><p><b>Goed:</b> 80% breed.</p></div>
       <div class="kzd-vak kzd-vak--fout"><span class="woord">Pronkzitting</span><p><b>Fout:</b> 100% breed.</p></div>
