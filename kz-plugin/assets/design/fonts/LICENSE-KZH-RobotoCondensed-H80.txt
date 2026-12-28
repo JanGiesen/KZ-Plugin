@@ -1,9 +1,10 @@
-KZH_RobotoCondensed_H80_Bold.otf
+KZH_RobotoCondensed_H80_Bold.ttf  (versie 2)
 
-Dit is Roboto Condensed Bold, door de Kraonige Zwaone zelf bewerkt: de
-letters zijn horizontaal verkleind tot 80% van hun breedte (de "80%-regel"
-uit de huisstijl). De bewerking is gemaakt door Stichting Huissens
-Carnavalsgezelschap de Kraonige Zwaone.
+Dit is Roboto Condensed Bold, door de Kraonige Zwaone zelf bewerkt: de letters
+zijn horizontaal verkleind tot 80% van hun breedte (de "80%-regel" uit de
+huisstijl) en de letterafstand van -0,04 em uit de huisstijl is erin gebakken,
+met behoud van de kerning en alle tekens. De bewerking is gemaakt door
+Stichting Huissens Carnavalsgezelschap de Kraonige Zwaone.
 
 Het oorspronkelijke lettertype is Roboto Condensed,
 Copyright 2011 Google Inc. All Rights Reserved., en valt onder de Apache
@@ -14,11 +15,17 @@ deze melding, de naam van de oorspronkelijke maker en de licentietekst
 meelevert, en zegt dat het bestand gewijzigd is. Het is geen werk van Google
 en Google staat er niet achter.
 
-LET OP: de 80% zit al in dit bestand. Maak de tekst er dus NIET nog eens
-smaller mee (geen scaleX(0.8), geen "80% breedte" in je programma). Dan
-kom je op 64% en klopt niets meer.
+GEBRUIK
+- Typ de tekst in HOOFDLETTERS (het lettertype maakt zelf geen hoofdletters
+  van kleine letters), met letterafstand (tracking) op 0.
+- Maak de tekst er NIET nog eens smaller mee (geen horizontale schaal van
+  80%): de 80% zit al in het bestand. Anders kom je op 64%.
+- Een kop in dit bestand is zonder instellingen even breed als een kop op de
+  website.
 
-Letterafstand: de -0,04 em uit de huisstijl zit er niet in. Het bestand heeft
-wel iets ruimere letters dan Roboto Condensed met 80% erop. Wil je dezelfde
-kopbreedte als op de website, zet de letterafstand dan op ongeveer -0,075 em
-(in Affinity, Figma of Canva: -75). Kijk het in je eigen programma even na.
+VERVANGEN VAN DE OUDE VERSIE
+Versie 1 (KZH_RobotoCondensed_H80_Bold.otf) had dikkere letters en te ruime
+letterafstand. Dit bestand heeft dezelfde lettertypenaam (KZH_RobConBold_H80)
+en een hoger versienummer. Verwijder de oude versie eerst (Lettertypeboek op
+de Mac: kies KZH_RobConBold_H80, Archief, Verwijder), installeer daarna deze
+versie en start je ontwerpprogramma opnieuw op.

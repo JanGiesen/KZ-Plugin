@@ -34,7 +34,7 @@ class KZ_Designgids {
     public static function lettertypen() {
         return array(
             'kzh-robotocondensed-h80.zip' => array(
-                'KZH_RobotoCondensed_H80_Bold.otf'     => 'KZH_RobotoCondensed_H80_Bold.otf',
+                'KZH_RobotoCondensed_H80_Bold.ttf'     => 'KZH_RobotoCondensed_H80_Bold.ttf',
                 'LEES-MIJ-KZH-lettertype.txt'          => 'LICENSE-KZH-RobotoCondensed-H80.txt',
                 'LICENSE-Apache-2.0.txt'               => 'LICENSE-Apache-2.0.txt',
             ),
@@ -395,8 +395,8 @@ class KZ_Designgids {
     <div class="kzd-fontdl">
       <div class="kzd-fontdl__item kzd-fontdl__item--kzh">
         <b>KZH Roboto Condensed H80 Bold</b>
-        <p>Onze eigen versie van Roboto Condensed Bold, met de 80% breedte er al in gebakken (.otf). Gebruik dit bestand voor koppen als je programma letters niet kan versmallen.</p>
-        <p class="kzd-fontdl__let"><b>Let op:</b> maak hem niet nog eens 80% smaller. Dan kom je op 64% en klopt de kop niet meer. De letterafstand van -0,04 em zit er niet in: zet die op ongeveer -0,075 em (in Affinity, Figma of Canva: -75) om even breed uit te komen als de website.</p>
+        <p>Onze eigen versie van Roboto Condensed Bold, met de 80% breedte en de letterafstand van -0,04 em er al in gebakken (.ttf). Zet je tekst erin en klaar: hij is dan even breed als een kop op de website. Gebruik dit bestand als je programma letters niet kan versmallen.</p>
+        <p class="kzd-fontdl__let"><b>Let op:</b> maak hem niet nog eens 80% smaller en geef hem geen extra letterafstand (laat die op 0). Anders klopt de kop niet meer: versmal je hem nog eens, dan wordt hij 64%. Had je de vorige versie al geïnstalleerd? Verwijder die eerst.</p>
         <a class="kzd-knop" href="<?php echo esc_url( self::lettertype_url( 'kzh-robotocondensed-h80.zip' ) ); ?>" download><span>Download KZH-lettertype</span></a>
       </div>
       <div class="kzd-fontdl__item">
@@ -428,7 +428,7 @@ class KZ_Designgids {
 
     <?php echo self::kop( 'De 80%-regel', 'kzd-h--l kzd-subkop' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     <p class="kzd-tekst">Roboto Condensed is van zichzelf al smal, maar dat is niet genoeg: elke kop gaat daarna nog horizontaal naar 80% van zijn breedte. De hoogte blijft gelijk. Dit geldt overal waar je Roboto Condensed gebruikt: koppen, posts, knoppen, labels, data en tijden. Maak een kop dus niet smaller met een kleinere letter of krappere letterafstand.</p>
-    <p class="kzd-tekst"><b>Gebruik je ons eigen KZH-lettertype (H80)? Dan is die 80% al gedaan. Versmal hem niet nog eens, want dan wordt hij 64%.</b></p>
+    <p class="kzd-tekst"><b>Gebruik je ons eigen KZH-lettertype (H80)? Dan zijn de 80% en de letterafstand al gedaan. Versmal hem niet nog eens, want dan wordt hij 64%, en voeg geen letterafstand toe.</b></p>
     <div class="kzd-vergelijk">
       <div class="kzd-vak"><span class="woord woord--smal">Pronkzitting</span><p><b>Goed:</b> 80% breed.</p></div>
       <div class="kzd-vak kzd-vak--fout"><span class="woord">Pronkzitting</span><p><b>Fout:</b> 100% breed.</p></div>
