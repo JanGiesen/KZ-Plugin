@@ -47,7 +47,8 @@ body.kzd-pagina{margin:0}
 
 /* Bovenkant */
 .kzd-hero{position:relative;overflow:hidden;background:var(--rood);color:var(--wit);padding:28px 20px clamp(56px,9vw,110px)}
-.kzd-hero::after{content:"";position:absolute;left:84%;top:50%;width:calc(300vw + 300vh);height:clamp(110px,15vw,230px);background:var(--wit);transform:translate(-50%,-50%) rotate(-45deg)}
+.kzd-hero::after{content:"";position:absolute;left:min(95%,calc(50% + 700px));top:50%;width:calc(300vw + 300vh);height:clamp(240px,31vw,480px);background:var(--wit);transform:translate(-50%,-50%) rotate(-45deg)}
+.kzd-hero .kzd-lead{max-width:min(640px,48vw)}
 .kzd-hero .kzd-binnen{position:relative;z-index:1}
 .kzd-logo{display:block;width:110px;height:auto;margin:0 0 clamp(36px,7vw,80px)}
 .kzd-hero .kzd-h{color:var(--wit)}
@@ -208,6 +209,8 @@ body.kzd-pagina{margin:0}
 .kzd-voet p{margin:0 0 6px}
 
 @media (max-width:900px){
+  .kzd-hero::after{display:none}
+  .kzd-hero .kzd-lead{max-width:640px}
   .kzd-combis,.kzd-recept{grid-template-columns:1fr 1fr}
   .kzd-schaal{grid-template-columns:repeat(3,1fr)}
   .kzd-trap{border-bottom:1px solid var(--zwart)}
@@ -247,16 +250,19 @@ body.kzd-pagina{margin:0}
 .kzd-logovak--r.kzd-logovak--klein{color:var(--wit)}
 .kzd-spoor{display:none}
 @media (min-width:1500px){
-  .kzd-spoor{display:block;position:fixed;left:24px;top:50%;width:196px;max-height:90vh;transform:translateY(-50%);background:var(--wit);color:var(--zwart);border:1px solid var(--zwart);padding:18px 16px 12px;z-index:5;opacity:0;pointer-events:none;transition:opacity .2s}
+  .kzd-spoor{display:block;position:fixed;left:40px;top:50%;transform:translateY(-50%);z-index:5;opacity:0;pointer-events:none;transition:opacity .3s}
   .kzd-spoor--zichtbaar{opacity:1;pointer-events:auto}
-  .kzd-spoor__kop{display:block;margin:0 0 14px;font-family:var(--display);font-weight:700;font-size:22px;line-height:1;letter-spacing:-.04em;text-transform:uppercase;color:var(--rood)}
-  .kzd-spoor__kop span{display:inline-block;transform:scaleX(var(--schaal));transform-origin:left center}
   .kzd-spoor ol{margin:0;padding:0;list-style:none}
-  .kzd-spoor li{border-top:1px solid var(--zwart)}
-  .kzd-spoor a{display:flex;align-items:baseline;gap:10px;padding:9px 6px 8px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:20px;line-height:1;letter-spacing:-.04em;text-transform:uppercase;overflow:hidden}
-  .kzd-spoor a b{font-weight:700;color:var(--rood);width:24px;flex:none}
-  .kzd-spoor a span{display:inline-block;transform:scaleX(var(--schaal));transform-origin:left center;white-space:nowrap}
-  .kzd-spoor a:hover{background:var(--rood-tint)}
-  .kzd-spoor a[aria-current]{background:var(--rood);color:var(--wit)}
-  .kzd-spoor a[aria-current] b{color:var(--wit)}
+  .kzd-spoor li{--ink:var(--zwart);--vlak:var(--wit);--accent:var(--rood);position:relative;padding:0 0 0 32px}
+  .kzd-spoor li.op-rood{--ink:var(--wit);--vlak:var(--rood);--accent:var(--wit)}
+  /* De lijn en de haltes: een dunne verticale lijn met ruitjes, onder 45 graden zoals het balkmotief. */
+  .kzd-spoor li::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--ink)}
+  .kzd-spoor li:first-child::before{top:50%}
+  .kzd-spoor li:last-child::before{bottom:50%}
+  .kzd-spoor li::after{content:"";position:absolute;left:1px;top:50%;width:12px;height:12px;margin:-6px 0 0 0;background:var(--vlak);border:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s,background .2s}
+  .kzd-spoor li:has(a[aria-current])::after{background:var(--accent);border-color:var(--accent);transform:rotate(45deg) scale(1.4)}
+  .kzd-spoor a{display:block;padding:11px 0 10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700;font-size:19px;line-height:1;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+  .kzd-spoor a span{display:inline-block;padding:.14em .35em .08em 0;transform:scaleX(var(--schaal));transform-origin:left center;transition:padding .2s,background .2s,color .2s}
+  .kzd-spoor a:hover span{background:var(--accent);color:var(--vlak);padding-left:.35em}
+  .kzd-spoor a[aria-current] span{background:var(--accent);color:var(--vlak);padding-left:.35em}
 }

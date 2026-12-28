@@ -223,14 +223,13 @@ class KZ_Designgids {
 </header>
 
 <nav class="kzd-spoor" id="kzd-spoor" aria-label="Hoofdstukken">
-  <span class="kzd-spoor__kop"><span>Inhoud</span></span>
   <ol>
-    <li><a href="#kleuren" data-hoofdstuk="kleuren"><b>01</b><span>Kleuren</span></a></li>
-    <li><a href="#lettertypen" data-hoofdstuk="lettertypen"><b>02</b><span>Lettertypen</span></a></li>
-    <li><a href="#contrastkoppen" data-hoofdstuk="contrastkoppen"><b>03</b><span>Contrastkoppen</span></a></li>
-    <li><a href="#merk" data-hoofdstuk="merk"><b>04</b><span>Logo en balk</span></a></li>
-    <li><a href="#taal" data-hoofdstuk="taal"><b>05</b><span>Taal en toon</span></a></li>
-    <li><a href="#download" data-hoofdstuk="download"><b>+</b><span>Download</span></a></li>
+    <li><a href="#kleuren" data-hoofdstuk="kleuren"><span>01 Kleuren</span></a></li>
+    <li><a href="#lettertypen" data-hoofdstuk="lettertypen"><span>02 Lettertypen</span></a></li>
+    <li><a href="#contrastkoppen" data-hoofdstuk="contrastkoppen"><span>03 Contrastkoppen</span></a></li>
+    <li><a href="#merk" data-hoofdstuk="merk"><span>04 Logo en balk</span></a></li>
+    <li><a href="#taal" data-hoofdstuk="taal"><span>05 Taal en toon</span></a></li>
+    <li><a href="#download" data-hoofdstuk="download"><span>+ Download</span></a></li>
   </ol>
 </nav>
 
@@ -526,7 +525,7 @@ class KZ_Designgids {
 (function () {
   // Een versmalde tekst behoudt zijn oude breedte: haal die 20% weg uit knoppen en menu.
   function krap() {
-    Array.prototype.forEach.call(document.querySelectorAll('.kzd-nav a span, .kzd-knop span, .kzd-spoor__kop span, .kzd-spoor a span'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.kzd-nav a span, .kzd-knop span'), function (el) {
       el.style.marginRight = '-' + (el.offsetWidth * 0.2) + 'px';
     });
   }
@@ -541,8 +540,13 @@ class KZ_Designgids {
     if (!spoor) { return; }
     var grens = window.innerHeight * 0.4, huidig = -1;
     secties.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= grens) { huidig = i; } });
+    var banden = document.querySelectorAll('.kzd-hero, .kzd-band--rood');
     Array.prototype.forEach.call(links, function (a, i) {
       if (i === huidig) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+      // Elke halte past zich aan: op een rode band wit, op een witte band rood en zwart.
+      var r = a.parentNode.getBoundingClientRect(), y = r.top + r.height / 2, opRood = false;
+      Array.prototype.forEach.call(banden, function (b) { var br = b.getBoundingClientRect(); if (br.top <= y && br.bottom > y) { opRood = true; } });
+      a.parentNode.className = opRood ? 'op-rood' : '';
     });
     var naHero = hero ? hero.getBoundingClientRect().bottom < 60 : true;
     spoor.className = 'kzd-spoor' + (naHero ? ' kzd-spoor--zichtbaar' : '');
