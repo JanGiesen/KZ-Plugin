@@ -248,6 +248,9 @@ Lijst in dezelfde rij (van het eerste tot het laatste blok; op de telefoon,
 met de kolommen onder elkaar, niet). Nieuwe parameter eventblok_hoogte
 (aan/uit, standaard aan); zonder lijst in de rij verandert er niets.
 
+8.37.1: het menu in wp-admin heet nu Tickets in plaats van Evenementen (alleen
+de namen; post type en REST-adres blijven kz-evenementen).
+
 8.38.0: de Designgids op kraonigezwaone.nl/design: een losse pagina, buiten
 het thema om (zoals de Link-In-Bio), die voor ontwerpers buiten het team
 uitlegt wat de huisstijl is, in de opbouw van een klassiek huisstijlboekje:
