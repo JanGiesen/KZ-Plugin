@@ -305,3 +305,20 @@ nu kant-en-klare bestanden in assets/design/zips/ die de plugin alleen
 doorgeeft; er wordt op de server niets meer gebouwd. Ze maak je opnieuw met
 ./bouw-designzips.sh na elke wijziging in assets/design/ of de logo's (build.sh
 doet dat vanzelf). Ontbreekt een zip, dan volgt een gewone 404.
+
+8.42.0: Woordenlijst als woordenboek op kraonigezwaone.nl/woordenlijst. Een losse
+pagina, buiten het thema om (zoals /design en de Link-In-Bio), zonder
+WordPress-pagina. De inhoud komt rechtstreeks uit KZ-Studio (Toolbox ->
+Woordenlijst): de plugin haalt hem met de anon-key van de Link-In-Bio-koppeling
+op via woordenlijst_ophalen() (KZ-Studio migratie 0067) en bewaart hem 20
+seconden, dus een wijziging in KZ-Studio staat er bijna direct, zonder release of
+publiceerknop. Antwoordt Supabase niet, dan toont de pagina de laatst bekende
+lijst. De pagina zelf is nooit gecachet (no-cache, DONOTCACHEPAGE, LiteSpeed).
+Opmaak als woordenboek: grote letter per hoofdstuk, woorden op alfabet (accenten
+en een voorloop-apostrof tellen niet mee, dus 't Blek staat onder B en cijfers
+onder #), de betekenis onder het trefwoord en de toelichting cursief, de
+categorie als klein label, een woord van de dag, een A-Z-balk, zoeken zonder
+accenten en filteren op categorie. Elk woord heeft een eigen link (#w-boes).
+Zonder JavaScript is de lijst gewoon te lezen. Alleen woord, betekenis,
+toelichting en categorie worden getoond; de functielijst staat er niet in.
+Ligt er al een WordPress-pagina met het adres /woordenlijst, dan wint deze pagina.

@@ -1,0 +1,61 @@
+/*
+ * KZ Woordenlijst: de pagina op kraonigezwaone.nl/woordenlijst.
+ *
+ * Bouwt op kz-designgids.css (hero, koppen, banden, voet) en volgt dezelfde
+ * huisstijl: rood en wit, Roboto Condensed voor koppen, Work Sans voor tekst,
+ * solid vlakken, haarlijnranden, geen schaduw of verloop.
+ */
+
+/* Plakkende balk: zoeken, letters, soorten */
+.kzw-balk{position:sticky;top:0;z-index:20;background:var(--wit);border-bottom:1px solid var(--zwart);padding:14px 20px 10px}
+.kzw-zoek{margin:0 0 8px}
+.kzw-zoek__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kzw-zoek input{display:block;width:100%;max-width:560px;font:500 18px/1.2 var(--body);padding:12px 14px;border:2px solid var(--rood);border-radius:0;background:var(--wit);color:var(--zwart);-webkit-appearance:none;appearance:none}
+.kzw-zoek input:focus{outline:3px solid var(--rood);outline-offset:2px}
+.kzw-letters{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;margin:0 -4px;padding:2px 4px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.kzw-letters::-webkit-scrollbar{display:none}
+.kzw-letters a,.kzw-letters span{flex:0 0 auto;min-width:32px;padding:6px 4px 4px;text-align:center;font-family:var(--display);font-weight:700;font-size:22px;line-height:1;letter-spacing:-.04em;text-transform:uppercase;text-decoration:none}
+.kzw-letters a{color:var(--rood)}
+.kzw-letters a:hover,.kzw-letters a:focus-visible{background:var(--rood);color:var(--wit)}
+.kzw-letters span,.kzw-letters a.kzw-uit{color:var(--zwart);opacity:.25;pointer-events:none}
+.kzw-chips{display:flex;flex-wrap:nowrap;gap:8px;margin:2px -4px 0;padding:2px 4px;overflow-x:auto;scrollbar-width:none}
+.kzw-chips::-webkit-scrollbar{display:none}
+.kzw-chip{flex:0 0 auto;white-space:nowrap;font:600 14px/1 var(--body);padding:8px 12px;border:2px solid var(--rood);border-radius:0;background:var(--wit);color:var(--rood);cursor:pointer}
+.kzw-chip:hover{background:var(--rood-tint)}
+.kzw-chip[aria-pressed="true"]{background:var(--rood);color:var(--wit)}
+.kzw-teller{margin:6px 0 0;font-size:13px;font-weight:600}
+
+/* Woord van de dag */
+.kzw-dag{padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(36px,6vw,64px)}
+.kzw-dag[hidden]{display:none}
+.kzw-dag__label{display:block;width:fit-content;margin:0 0 18px;padding:6px 10px 5px;background:var(--wit);color:var(--rood);font-size:14px;font-weight:600}
+.kzw-dag__woord{margin:0 0 14px}
+.kzw-dag__betekenis{margin:0;max-width:640px;font-size:clamp(20px,2.4vw,26px);line-height:1.25;font-weight:600}
+.kzw-dag__toelichting{margin:10px 0 0;max-width:640px;font-size:17px;font-style:italic}
+
+/* Het boek: per letter een grote letter links, de woorden in twee kolommen */
+.kzw-boek{padding-top:clamp(28px,5vw,56px)}
+.kzw-letter{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:0 24px;padding:0 0 clamp(28px,5vw,52px);margin:0 0 clamp(28px,5vw,52px);border-bottom:1px solid var(--zwart)}
+.kzw-letter[hidden],.kzw-woord[hidden],.kzw-leeg[hidden]{display:none}
+.kzw-letter__kop{margin:0;align-self:start;color:var(--rood)}
+.kzw-letter__kop .kzd-h{color:var(--rood);font-size:clamp(72px,11vw,150px);line-height:.85}
+.kzw-lijst{margin:0;column-count:2;column-gap:40px}
+.kzw-woord{break-inside:avoid;margin:0 0 22px;padding:0 0 0 14px;border-left:3px solid transparent}
+.kzw-woord.kzw-actief{border-left-color:var(--rood);background:var(--rood-tint)}
+.kzw-woord dt{margin:0;font-size:20px;font-weight:600;line-height:1.2}
+.kzw-woord dt a{color:var(--zwart);text-decoration:none}
+.kzw-woord dt a:hover{color:var(--rood)}
+.kzw-cat{display:inline-block;margin-left:6px;padding:3px 7px 2px;border:1px solid var(--zwart);font-size:11px;font-weight:600;line-height:1;letter-spacing:.04em;text-transform:uppercase;vertical-align:.18em}
+.kzw-woord dd{margin:3px 0 0;font-size:17px;line-height:1.35}
+.kzw-toelichting{font-style:italic}
+.kzw-leeg{margin:0;font-size:19px;font-weight:600}
+
+@media (max-width:760px){
+  .kzw-balk{padding:10px 14px 8px}
+  .kzw-letter{grid-template-columns:1fr}
+  .kzw-letter__kop{margin:0 0 12px}
+  .kzw-letter__kop .kzd-h{font-size:64px}
+  .kzw-lijst{column-count:1}
+  .kzw-zoek input{font-size:17px}
+}
+@media print{.kzw-balk{display:none}}

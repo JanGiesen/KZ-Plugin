@@ -44,6 +44,10 @@ De pagina is losse HTML (`includes/class-kz-link-in-bio.php` + `assets/css/kz-li
 
 Iconen, de URL-regel (`https://`, `http://`, `mailto:`, `tel:` — nooit `javascript:`) en de CSS staan ook in KZ-Studio, voor het voorbeeld in het beheerscherm (`src/lib/linkInBio.ts`, `src/pages/website/linkInBio.css`). Houd die gelijk.
 
+## Woordenlijst (kraonigezwaone.nl/woordenlijst)
+
+Sinds 8.42.0 tekent KZ Plugin de woordenlijst van KZ-Studio als woordenboek (`includes/class-kz-woordenlijst.php` + `assets/css/kz-woordenlijst.css`, bouwt op de CSS van de designgids). Net als `/design` en de Link-In-Bio is het losse HTML buiten het thema om; er hoeft geen WordPress-pagina voor te bestaan (een bestaande pagina `/woordenlijst` wordt overschaduwd). De inhoud komt uit KZ-Studio: de plugin roept met de anon-key van de Link-In-Bio-koppeling (KZ Plugin -> Link-In-Bio) `woordenlijst_ophalen()` aan (KZ-Studio migratie 0067), bewaart het antwoord 20 seconden en toont bij een storing de laatst bekende lijst. De pagina zelf wordt nooit gecachet. Er staat alleen woord, betekenis, toelichting en categorie op; wat in KZ-Studio in de toelichting staat, is dus openbaar. Sorteren gaat zonder accenten en leestekens ('t Blek onder B, cijfers onder #).
+
 ## Designgids (kraonigezwaone.nl/design)
 
 Sinds 8.38.0 tekent KZ Plugin een openbare huisstijlgids voor ontwerpers buiten het team, ingedeeld als een klassiek huisstijlboekje: Kleuren, Lettertypen (kop tegenover body, de 80%-regel), Contrastkoppen, Logo en balkmotief, Taal en toon, en onderaan een download en een link voor een AI. Net als de Link-In-Bio is het losse HTML buiten het thema om (`includes/class-kz-designgids.php` + `assets/css/kz-designgids.css`); er hoeft geen WordPress-pagina voor te bestaan. Drie adressen: `/design/` (de pagina), `/design/ai.md` (dezelfde regels als platte tekst, met CORS open, om aan een AI te geven) en `/design/kzh-designgids.zip` (per verzoek gebouwd uit `assets/design/` plus de logo's, dus nooit verouderd).
