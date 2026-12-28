@@ -6,6 +6,13 @@
  * solid vlakken, haarlijnranden, geen schaduw of verloop.
  */
 
+/* Kop: een vlakke rode band, zonder schuine balk */
+.kzw .kzd-hero{padding-bottom:clamp(40px,6vw,72px)}
+.kzw .kzd-hero::after{display:none}
+.kzw .kzd-hero .kzd-lead{max-width:680px}
+.kzw .kzd-logo{margin-bottom:clamp(28px,5vw,56px)}
+.kzw-heroknop{margin:28px 0 0}
+
 /* Plakkende balk: zoeken, letters, soorten */
 .kzw-balk{position:sticky;top:0;z-index:20;background:var(--wit);border-bottom:1px solid var(--zwart);padding:14px 20px 10px}
 .kzw-zoek{margin:0 0 8px}
@@ -59,3 +66,40 @@
   .kzw-zoek input{font-size:17px}
 }
 @media print{.kzw-balk{display:none}}
+
+/* Voorstellen */
+.kzw-link{display:inline;padding:0;border:0;background:none;color:var(--rood);font:600 14px/1.3 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kzw-link:hover{color:var(--rood-donker)}
+.kzw-woord dd.kzw-voorstel{margin:6px 0 0}
+@media (hover:hover){
+  .kzw-voorstel{opacity:0;transition:opacity .15s}
+  .kzw-woord:hover .kzw-voorstel,.kzw-woord:focus-within .kzw-voorstel,.kzw-woord.kzw-actief .kzw-voorstel{opacity:1}
+}
+.kzw-mis{margin:clamp(8px,2vw,24px) 0 0;padding:clamp(22px,4vw,40px);border:1px solid var(--zwart)}
+.kzw-mis .kzd-h{color:var(--rood);margin:0 0 14px}
+.kzw-mis p{margin:0 0 18px;max-width:560px;font-size:18px}
+.kzw .kzd-knop{display:inline-block;padding:13px 18px 12px;border:2px solid var(--rood);border-radius:0;background:var(--rood);cursor:pointer;font-family:var(--display);font-weight:700;font-size:22px;line-height:1;letter-spacing:-.04em;text-transform:uppercase}
+.kzw .kzd-knop--uit{background:var(--wit)}
+.kzw-hero .kzd-knop--uit,.kzw .kzd-hero .kzd-knop--uit{border-color:var(--wit);background:var(--rood);color:var(--wit)}
+.kzw .kzd-hero a.kzd-knop--uit:hover,.kzw .kzd-hero button.kzd-knop--uit:hover{background:var(--wit);color:var(--rood)}
+.kzw .kzd-knop span{display:inline-block;transform:scaleX(var(--schaal));transform-origin:left center}
+.kzw-dialoog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:2px solid var(--rood);border-radius:0;background:var(--wit);color:var(--zwart);font-family:var(--body);overflow:auto}
+.kzw-dialoog::backdrop{background:rgba(17,17,17,.55)}
+.kzw-form{padding:clamp(18px,4vw,30px)}
+.kzw-dialoog__titel{margin:0 0 18px;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.04em;line-height:.95;font-size:34px;color:var(--rood);width:125%;transform:scaleX(.8);transform-origin:left center}
+.kzw-form label{display:block;margin:14px 0 5px;font-size:15px;font-weight:600}
+.kzw-form label small{font-weight:400;color:var(--zwart)}
+.kzw-form input[type=text],.kzw-form textarea{display:block;width:100%;font:500 17px/1.3 var(--body);padding:10px 12px;border:2px solid var(--zwart);border-radius:0;background:var(--wit);color:var(--zwart);-webkit-appearance:none;appearance:none}
+.kzw-form textarea{resize:vertical;min-height:120px}
+.kzw-form input:focus,.kzw-form textarea:focus{outline:3px solid var(--rood);outline-offset:2px;border-color:var(--rood)}
+.kzw-val{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kzw-uitleg{margin:16px 0 0;font-size:14px}
+.kzw-fout{margin:14px 0 0;padding:10px 12px;border:2px solid var(--rood);background:var(--rood-tint);font-size:15px;font-weight:600}
+.kzw-fout[hidden],.kzw-gedaan[hidden],#kzw-velden[hidden]{display:none}
+.kzw-knoppen{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.kzw-knoppen .kzd-knop[disabled]{opacity:.5;cursor:default}
+.kzw-gedaan p{margin:0 0 16px;font-size:18px}
+
+/* Grammatica achter het trefwoord, zoals in een woordenboek: klein en cursief. */
+.kzw .kzw-gram{font-family:'Work Sans',sans-serif;font-size:.85rem;font-style:italic;font-weight:400;color:var(--kzh-grey-600,#6b6b6b);letter-spacing:0;text-transform:none;margin-left:.35em;white-space:nowrap}
+.kzw .kzw-meervoud{font-size:.9rem;font-style:italic;color:var(--kzh-grey-600,#6b6b6b);margin:.1rem 0 0}

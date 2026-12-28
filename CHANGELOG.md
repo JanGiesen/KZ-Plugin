@@ -322,3 +322,12 @@ accenten en filteren op categorie. Elk woord heeft een eigen link (#w-boes).
 Zonder JavaScript is de lijst gewoon te lezen. Alleen woord, betekenis,
 toelichting en categorie worden getoond; de functielijst staat er niet in.
 Ligt er al een WordPress-pagina met het adres /woordenlijst, dan wint deze pagina.
+
+8.43.0: de woordenlijst heeft een nieuwe kop zonder schuine balk met de tekst
+"Hoe schrijf je het ook alweer?", een knop "Wijziging voorstellen" (algemeen en
+per woord, alleen als de woordenlijst een adres heeft) die een bericht van de
+website in de teamchat van KZ-Studio zet, en toont lidwoord, woordsoort
+(afgekort) en meervoud achter het trefwoord. Een lidwoord vooraan het trefwoord
+(De Krössel, 't Blèk) telt niet mee bij het sorteren. Vraagt KZ-Studio 2.77.0
+(migraties 0079 en 0080 en de functie woordvoorstel). Vervangt de niet
+uitgebrachte 8.42.0: maak release kz-plugin-v8.43.0.
