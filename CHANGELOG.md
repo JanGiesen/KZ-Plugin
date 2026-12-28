@@ -262,3 +262,13 @@ WordPress-pagina voor aangemaakt te worden; een pagina met de slug design
 wordt overschaduwd. De gids is een openbare selectie uit het design system
 "De Kraonige Zwaone": houd assets/design/ en includes/class-kz-designgids.php
 gelijk met dat design system.
+
+8.39.0: Designgids bijgewerkt na de eerste kijk op de echte site. De balk bovenaan
+is breder en loopt aan beide kanten het beeld uit (nergens een begin of einde,
+ook op een heel breed scherm), met onder de eerste kop een dikke witte streep.
+Bij Kleuren zijn Rood en Wit groot, Zwart en Grijs kleiner. De hoofdstuknummers
+zijn een contrastkop. Het gevulde logo (filled, rood en wit) staat erbij voor
+kleine weergave, ook in de zip. Het balkmotief-voorbeeld is breder, en op
+schermen vanaf 1500 px staat links een meelopend spoorboekje met de
+hoofdstukken. De regels "de balk heeft nooit een zichtbaar begin of einde" en
+"filled voor kleine weergave" staan ook in ai.md. De voet noemt Jan en de website.

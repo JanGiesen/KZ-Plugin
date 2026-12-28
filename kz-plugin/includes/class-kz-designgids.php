@@ -124,6 +124,8 @@ class KZ_Designgids {
             'kzh-basis.css'           => $dir . 'kzh-basis.css',
             'logo/KZH_LOGO_ROOD.svg'  => $img . 'kz-logo-rood.svg',
             'logo/KZH_LOGO_WIT.svg'   => $img . 'kz-logo-wit.svg',
+            'logo/KZH_LOGO_FILLED.svg' => $img . 'kz-logo-filled-rood.svg',
+            'logo/KZH_LOGO_WHITE.svg'  => $img . 'kz-logo-filled-wit.svg',
         );
 
         if ( ! class_exists( 'ZipArchive' ) ) {
@@ -171,6 +173,8 @@ class KZ_Designgids {
         $icoon  = KZ_PLUGIN_URL . 'assets/img/kz-logo-rood.svg';
         $logo_w = KZ_PLUGIN_URL . 'assets/img/kz-logo-wit.svg';
         $logo_r = KZ_PLUGIN_URL . 'assets/img/kz-logo-rood.svg';
+        $fill_r = KZ_PLUGIN_URL . 'assets/img/kz-logo-filled-rood.svg';
+        $fill_w = KZ_PLUGIN_URL . 'assets/img/kz-logo-filled-wit.svg';
         $url    = self::pagina_url();
         $md     = self::md_url();
         $zip    = self::zip_url();
@@ -218,7 +222,20 @@ class KZ_Designgids {
   </div>
 </header>
 
+<nav class="kzd-spoor" id="kzd-spoor" aria-label="Hoofdstukken">
+  <span class="kzd-spoor__kop"><span>Inhoud</span></span>
+  <ol>
+    <li><a href="#kleuren" data-hoofdstuk="kleuren"><b>01</b><span>Kleuren</span></a></li>
+    <li><a href="#lettertypen" data-hoofdstuk="lettertypen"><b>02</b><span>Lettertypen</span></a></li>
+    <li><a href="#contrastkoppen" data-hoofdstuk="contrastkoppen"><b>03</b><span>Contrastkoppen</span></a></li>
+    <li><a href="#merk" data-hoofdstuk="merk"><b>04</b><span>Logo en balk</span></a></li>
+    <li><a href="#taal" data-hoofdstuk="taal"><b>05</b><span>Taal en toon</span></a></li>
+    <li><a href="#download" data-hoofdstuk="download"><b>+</b><span>Download</span></a></li>
+  </ol>
+</nav>
+
 <main>
+<div class="kzd-streep" aria-hidden="true"></div>
 
 <!-- 1. Kleuren -->
 <section id="kleuren">
@@ -227,17 +244,17 @@ class KZ_Designgids {
     <?php echo self::kop( 'Kleuren', 'kzd-h--xl' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
   </div></div>
   <div class="kzd-band kzd-band--wit"><div class="kzd-binnen">
-    <p class="kzd-lead" style="margin-top:0">Rood en wit, meer is er niet. Alles wat je maakt is een solid vlak: geen verlopen, geen gloed, geen schaduw.</p>
+    <p class="kzd-lead" style="margin-top:0">Rood en wit zijn de kleuren van de Kraonige Zwaone. Zwart en grijs zijn bijrollen. Alles wat je maakt is een solid vlak: geen verlopen, geen gloed, geen schaduw.</p>
 
     <div class="kzd-kleuren">
-      <div class="kzd-kleur kzd-kleur--rood">
-        <span class="kzd-kleur__rol">Primair</span>
+      <div class="kzd-kleur kzd-kleur--rood kzd-kleur--groot">
+        <span class="kzd-kleur__rol">Hoofdkleur</span>
         <div><span class="kzd-kleur__naam">Rood</span>
           <dl><dt>HEX</dt><dd>#E83F35</dd><dt>RGB</dt><dd>232, 63, 53</dd></dl>
           <p>Vlakken, koppen, randen en het balkmotief.</p></div>
       </div>
-      <div class="kzd-kleur kzd-kleur--wit">
-        <span class="kzd-kleur__rol">Primair</span>
+      <div class="kzd-kleur kzd-kleur--wit kzd-kleur--groot">
+        <span class="kzd-kleur__rol">Hoofdkleur</span>
         <div><span class="kzd-kleur__naam" style="color:var(--rood)">Wit</span>
           <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255, 255, 255</dd></dl>
           <p>Achtergrond, en tekst of logo op rood.</p></div>
@@ -435,9 +452,12 @@ class KZ_Designgids {
     <div class="kzd-logos">
       <div class="kzd-logovak kzd-logovak--w"><img src="<?php echo esc_url( $logo_r ); ?>" alt="Hoofdlogo in rood op wit" width="150" height="178"></div>
       <div class="kzd-logovak kzd-logovak--r"><img src="<?php echo esc_url( $logo_w ); ?>" alt="Hoofdlogo in wit op rood" width="150" height="178"></div>
+      <div class="kzd-logovak kzd-logovak--w kzd-logovak--klein"><img src="<?php echo esc_url( $fill_r ); ?>" alt="Gevuld logo in rood op wit" width="64" height="76"><p><b>Filled, rood</b>Voor kleine weergave.</p></div>
+      <div class="kzd-logovak kzd-logovak--r kzd-logovak--klein"><img src="<?php echo esc_url( $fill_w ); ?>" alt="Gevuld logo in wit op rood" width="64" height="76"><p><b>Filled, wit</b>Voor kleine weergave.</p></div>
     </div>
+    <p class="kzd-tekst" style="margin-top:20px">Is het logo zo klein dat de lijnen van het hoofdlogo dichtlopen, gebruik dan de gevulde versie (filled). Die zit ook in de download.</p>
     <?php echo self::kop( 'Het balkmotief', 'kzd-h--l kzd-subkop' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-    <p class="kzd-tekst">Een rode balk onder precies 45 graden komt terug op elke post en op het ticket: als achtergrond, kader of hoekaccent. Niet in een andere hoek, niet in een andere kleur en niet als versiering zonder functie.</p>
+    <p class="kzd-tekst">Een rode balk onder precies 45 graden komt terug op elke post en op het ticket: als achtergrond, kader of hoekaccent. De balk heeft nooit een zichtbaar begin of einde: hij loopt aan beide kanten voorbij de rand van het vlak door. Niet in een andere hoek, niet in een andere kleur en niet als versiering zonder functie.</p>
     <div class="kzd-balken" role="img" aria-label="Een rode diagonale balk onder 45 graden"></div>
   </div></div>
 </section>
@@ -499,19 +519,37 @@ class KZ_Designgids {
 
 <footer class="kzd-voet"><div class="kzd-binnen">
   <p>Stichting Huissens Carnavalsgezelschap de Kraonige Zwaone. Huusse' Helau!</p>
-  <p>Vragen over de huisstijl? Neem contact op met de vereniging via <a href="<?php echo esc_url( home_url( '/' ) ); ?>">de website</a>.</p>
+  <p>Neem contact op met Jan of via <a href="https://dekraonigezwaone.nl/" rel="noopener">de website</a>.</p>
 </div></footer>
 
 <script>
 (function () {
   // Een versmalde tekst behoudt zijn oude breedte: haal die 20% weg uit knoppen en menu.
   function krap() {
-    Array.prototype.forEach.call(document.querySelectorAll('.kzd-nav a span, .kzd-knop span'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.kzd-nav a span, .kzd-knop span, .kzd-spoor__kop span, .kzd-spoor a span'), function (el) {
       el.style.marginRight = '-' + (el.offsetWidth * 0.2) + 'px';
     });
   }
   krap();
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(krap); }
+  // Spoorboekje: alleen op brede schermen, pas na de eerste kop, met het huidige hoofdstuk gemarkeerd.
+  var spoor = document.getElementById('kzd-spoor');
+  var hero = document.querySelector('.kzd-hero');
+  var links = spoor ? spoor.querySelectorAll('a[data-hoofdstuk]') : [];
+  var secties = Array.prototype.map.call(links, function (a) { return document.getElementById(a.getAttribute('data-hoofdstuk')); });
+  function bijwerken() {
+    if (!spoor) { return; }
+    var grens = window.innerHeight * 0.4, huidig = -1;
+    secties.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= grens) { huidig = i; } });
+    Array.prototype.forEach.call(links, function (a, i) {
+      if (i === huidig) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+    });
+    var naHero = hero ? hero.getBoundingClientRect().bottom < 60 : true;
+    spoor.className = 'kzd-spoor' + (naHero ? ' kzd-spoor--zichtbaar' : '');
+  }
+  window.addEventListener('scroll', bijwerken, { passive: true });
+  window.addEventListener('resize', bijwerken);
+  bijwerken();
   var klaar = document.getElementById('kzd-klaar');
   var knoppen = document.querySelectorAll('[data-kopie]');
   function tekstVan(el) { return 'value' in el && el.tagName === 'TEXTAREA' ? el.value : el.textContent.trim(); }
