@@ -79,11 +79,11 @@ body { font-family: var(--font-body); font-size: 18px; line-height: 1.35; color:
   transform: rotate(-45deg);
 }
 
-/* Het eigen KZH-lettertype heeft de 80% al ingebakken: NIET nog eens scaleX(.8).
-   Letterafstand: ongeveer -0.075em geeft dezelfde breedte als de website-kop. */
+/* Het eigen KZH-lettertype heeft de 80% en de letterafstand al ingebakken:
+   NIET nog eens scaleX(.8) en geen letter-spacing erbij. */
 .kzh-heading-h80 {
   font-family: "KZH_RobConBold_H80", Impact, "Arial Narrow", sans-serif;
   text-transform: uppercase;
-  letter-spacing: -0.075em;
+  letter-spacing: 0;
   line-height: 0.95;
 }

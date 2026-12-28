@@ -49,10 +49,10 @@ De 80% geldt overal waar Roboto Condensed staat: koppen, kopblokken, posts, knop
 
 ### Ons eigen KZH-lettertype (de 80% is al ingebakken)
 
-Programma's die letters niet kunnen versmallen gebruiken `KZH_RobotoCondensed_H80_Bold.otf` (family `KZH_RobConBold_H80`): Roboto Condensed Bold, door ons zelf op 80% breedte gemaakt.
+Programma's die letters niet kunnen versmallen gebruiken `KZH_RobotoCondensed_H80_Bold.ttf` (family `KZH_RobConBold_H80`, versie 2): Roboto Condensed Bold, door ons zelf op 80% breedte gemaakt, met de letterafstand van -0.04em en de kerning erin.
 
 - **Versmal hem NIET nog eens.** De 80% zit al in het bestand. Met `scaleX(0.8)` of een horizontale schaal van 80% kom je op 64% en is de kop te smal.
-- De letterafstand van -0.04em zit er níet in. Zet hem op ongeveer `-0.075em` (in Affinity, Figma of Canva: -75) om even breed uit te komen als de website. Kijk het na met het voorbeeld op kraonigezwaone.nl/design.
+- **Geef hem geen extra letterafstand**: de -0.04em zit al in het bestand (zet tracking op 0). Een kop in dit bestand is zonder instellingen even breed als een website-kop.
 - Hoofdletters en de overige regels (kleur, contrastkop, maten) gelden gewoon.
 - Op een website gebruik je gewoon Roboto Condensed met `scaleX(0.8)`, zoals hierboven; het KZH-bestand is er voor ontwerpprogramma's.
 - Licentie: Roboto Condensed is van Google (Apache 2.0); de bewerking mag gebruikt en gedeeld worden, met de licentietekst erbij. Die zit in elke download.
@@ -60,13 +60,13 @@ Programma's die letters niet kunnen versmallen gebruiken `KZH_RobotoCondensed_H8
 ```css
 @font-face {
   font-family: "KZH Roboto Condensed H80";
-  src: url("KZH_RobotoCondensed_H80_Bold.otf") format("opentype");
+  src: url("KZH_RobotoCondensed_H80_Bold.ttf") format("truetype");
   font-weight: 700;
 }
 .kop-h80 {
   font-family: "KZH Roboto Condensed H80", Impact, "Arial Narrow", sans-serif;
   text-transform: uppercase;
-  letter-spacing: -0.075em;   /* geen scaleX: de 80% zit in het lettertype */
+  letter-spacing: 0;          /* geen scaleX en geen letter-spacing: allebei zitten in het lettertype */
 }
 ```
 

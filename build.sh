@@ -9,6 +9,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIST_DIR="$ROOT_DIR/dist"
 
+"$ROOT_DIR/bouw-designzips.sh"
+
 rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
 

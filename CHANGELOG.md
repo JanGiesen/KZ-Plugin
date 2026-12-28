@@ -289,3 +289,19 @@ Adressen: /design/kzh-robotocondensed-h80.zip, /design/roboto-condensed.zip en
 /design/work-sans.zip. Roboto Condensed is van Google (Apache 2.0), Work Sans
 valt onder de SIL Open Font License 1.1.
 De omschrijvingen bij de vier kleuren zijn Jans eigen tekst: Rood en Wit "Tekst, elementen, achtergrond"; Zwart "Alleen incidenteel voor lopende tekst op wit. Nooit als vlak."; Grijs "Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond ter vervanging van rood, met witte tekst." Ook in ai.md.
+
+8.41.0: KZH-lettertype opnieuw opgebouwd (versie 2). Het eerste bestand klopte
+niet: de stokken waren dikker dan bij Roboto Condensed Bold met 80% en de
+letters stonden veel te ruim. Het nieuwe bestand is uit precies de Roboto
+Condensed Bold van de website gemaakt: alle punten horizontaal x 0,8, de
+letterafstand -0,04 em erin (na het versmallen -0,032 em per teken), kerning
+en alle tekens behouden, zonder hinting. Het is nu een .ttf en een kop is
+zonder instellingen even breed als op de website (gemeten: 2293,1 tegen 2292,5
+px bij 300 px). Het advies om de letterafstand op -75 te zetten is vervallen.
+Ook opgelost: de download van de lettertypen en de grote zip gaf op de echte
+site een kritieke WordPress-fout (de zip werd op de server gebouwd met
+wp_tempnam(), een functie die buiten het beheer niet geladen is). De zips zijn
+nu kant-en-klare bestanden in assets/design/zips/ die de plugin alleen
+doorgeeft; er wordt op de server niets meer gebouwd. Ze maak je opnieuw met
+./bouw-designzips.sh na elke wijziging in assets/design/ of de logo's (build.sh
+doet dat vanzelf). Ontbreekt een zip, dan volgt een gewone 404.

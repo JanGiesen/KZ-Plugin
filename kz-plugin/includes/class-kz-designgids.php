@@ -9,7 +9,10 @@
  *   /design/               de gids als pagina, voor ontwerpers
  *   /design/ai.md          dezelfde regels als platte tekst, om aan een AI te geven
  *   /design/kzh-designgids.zip  de download (de tekst, kzh-basis.css, de logo's en de lettertypen)
- *   /design/<lettertype>.zip    een lettertype met zijn licentie (zie LETTERTYPEN)
+ *   /design/<lettertype>.zip    een lettertype met zijn licentie (zie lettertypen())
+ *
+ * De zips zijn kant-en-klare bestanden in assets/design/zips/ (gemaakt met
+ * bouw-designzips.sh); de plugin bouwt niets op de server en geeft ze alleen door.
  *
  * De tekst voor de AI en de download staan in assets/design/. De pagina is een
  * kopie van dezelfde regels in mooie vorm: wijzig je het ene, doe het andere ook.
@@ -34,7 +37,7 @@ class KZ_Designgids {
     public static function lettertypen() {
         return array(
             'kzh-robotocondensed-h80.zip' => array(
-                'KZH_RobotoCondensed_H80_Bold.otf'     => 'KZH_RobotoCondensed_H80_Bold.otf',
+                'KZH_RobotoCondensed_H80_Bold.ttf'     => 'KZH_RobotoCondensed_H80_Bold.ttf',
                 'LEES-MIJ-KZH-lettertype.txt'          => 'LICENSE-KZH-RobotoCondensed-H80.txt',
                 'LICENSE-Apache-2.0.txt'               => 'LICENSE-Apache-2.0.txt',
             ),
@@ -117,15 +120,8 @@ class KZ_Designgids {
         if ( 'ai.md' === $onderdeel ) {
             self::stuur_md( 'HEAD' === $methode );
         }
-        if ( self::ZIPNAAM === $onderdeel ) {
-            self::stuur_zip( 'HEAD' === $methode );
-        }
-        if ( isset( self::lettertypen()[ $onderdeel ] ) ) {
-            $fonts = array();
-            foreach ( self::lettertypen()[ $onderdeel ] as $naam => $bestand ) {
-                $fonts[ $naam ] = KZ_PLUGIN_PATH . 'assets/design/fonts/' . $bestand;
-            }
-            self::bouw_zip( $onderdeel, $fonts, 'HEAD' === $methode, self::pagina_url() );
+        if ( self::ZIPNAAM === $onderdeel || isset( self::lettertypen()[ $onderdeel ] ) ) {
+            self::stuur_zip( $onderdeel, 'HEAD' === $methode );
         }
 
         status_header( 200 );
@@ -155,59 +151,30 @@ class KZ_Designgids {
         exit;
     }
 
-    /** De zip wordt per verzoek gebouwd uit assets/design/, zodat hij nooit verschilt van de tekst. */
-    private static function stuur_zip( $alleen_kop ) {
-        $dir    = KZ_PLUGIN_PATH . 'assets/design/';
-        $img    = KZ_PLUGIN_PATH . 'assets/img/';
-        $files  = array(
-            self::MD                  => $dir . self::MD,
-            'kzh-basis.css'           => $dir . 'kzh-basis.css',
-            'logo/KZH_LOGO_ROOD.svg'  => $img . 'kz-logo-rood.svg',
-            'logo/KZH_LOGO_WIT.svg'   => $img . 'kz-logo-wit.svg',
-            'logo/KZH_LOGO_FILLED.svg' => $img . 'kz-logo-filled-rood.svg',
-            'logo/KZH_LOGO_WHITE.svg'  => $img . 'kz-logo-filled-wit.svg',
-        );
-        // Alle lettertypen met hun licenties, elk bestand één keer.
-        foreach ( self::lettertypen() as $lijst ) {
-            foreach ( $lijst as $naam => $bestand ) {
-                $files[ 'lettertypen/' . $naam ] = $dir . 'fonts/' . $bestand;
-            }
-        }
-        self::bouw_zip( self::ZIPNAAM, $files, $alleen_kop, self::md_url() );
-    }
-
-    /** Bouwt een zip van naam => pad en stuurt hem. Zonder ZipArchive: terug naar $terugval. */
-    private static function bouw_zip( $zipnaam, $files, $alleen_kop, $terugval ) {
-        if ( ! class_exists( 'ZipArchive' ) ) {
-            // Geen zip-ondersteuning op de server: dan tenminste de tekst.
-            wp_safe_redirect( $terugval, 302 );
+    /**
+     * Stuurt een kant-en-klare zip uit assets/design/zips/. Er wordt niets op de
+     * server gebouwd, dus er kan hier ook niets op een andere PHP-versie of een
+     * ontbrekende uitbreiding stuklopen. Ontbreekt het bestand: gewoon een 404.
+     */
+    private static function stuur_zip( $zipnaam, $alleen_kop ) {
+        $pad = KZ_PLUGIN_PATH . 'assets/design/zips/' . $zipnaam;
+        if ( ! is_readable( $pad ) ) {
+            status_header( 404 );
+            header( 'Content-Type: text/plain; charset=utf-8' );
+            echo 'Deze download is niet beschikbaar.';
             exit;
         }
-
-        $tmp = wp_tempnam( $zipnaam );
-        $zip = new ZipArchive();
-        if ( ! $tmp || true !== $zip->open( $tmp, ZipArchive::OVERWRITE ) ) {
-            wp_safe_redirect( $terugval, 302 );
-            exit;
-        }
-        foreach ( $files as $naam => $pad ) {
-            if ( is_readable( $pad ) ) {
-                $zip->addFile( $pad, $naam );
-            }
-        }
-        $zip->close();
-
         status_header( 200 );
         header( 'Content-Type: application/zip' );
         header( 'Content-Disposition: attachment; filename="' . $zipnaam . '"' );
-        header( 'Content-Length: ' . filesize( $tmp ) );
+        header( 'Content-Length: ' . filesize( $pad ) );
         header( 'Cache-Control: public, max-age=300' );
+        header( 'X-Content-Type-Options: nosniff' );
         header_remove( 'Expires' );
         header_remove( 'Pragma' );
         if ( ! $alleen_kop ) {
-            readfile( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+            readfile( $pad ); // phpcs:ignore WordPress.WP.AlternativeFunctions
         }
-        wp_delete_file( $tmp );
         exit;
     }
 
@@ -395,8 +362,8 @@ class KZ_Designgids {
     <div class="kzd-fontdl">
       <div class="kzd-fontdl__item kzd-fontdl__item--kzh">
         <b>KZH Roboto Condensed H80 Bold</b>
-        <p>Onze eigen versie van Roboto Condensed Bold, met de 80% breedte er al in gebakken (.otf). Gebruik dit bestand voor koppen als je programma letters niet kan versmallen.</p>
-        <p class="kzd-fontdl__let"><b>Let op:</b> maak hem niet nog eens 80% smaller. Dan kom je op 64% en klopt de kop niet meer. De letterafstand van -0,04 em zit er niet in: zet die op ongeveer -0,075 em (in Affinity, Figma of Canva: -75) om even breed uit te komen als de website.</p>
+        <p>Onze eigen versie van Roboto Condensed Bold, met de 80% breedte en de letterafstand van -0,04 em er al in gebakken (.ttf). Zet je tekst erin en klaar: hij is dan even breed als een kop op de website. Gebruik dit bestand als je programma letters niet kan versmallen.</p>
+        <p class="kzd-fontdl__let"><b>Let op:</b> maak hem niet nog eens 80% smaller en geef hem geen extra letterafstand (laat die op 0). Anders klopt de kop niet meer: versmal je hem nog eens, dan wordt hij 64%. Had je de vorige versie al geïnstalleerd? Verwijder die eerst.</p>
         <a class="kzd-knop" href="<?php echo esc_url( self::lettertype_url( 'kzh-robotocondensed-h80.zip' ) ); ?>" download><span>Download KZH-lettertype</span></a>
       </div>
       <div class="kzd-fontdl__item">
@@ -428,7 +395,7 @@ class KZ_Designgids {
 
     <?php echo self::kop( 'De 80%-regel', 'kzd-h--l kzd-subkop' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     <p class="kzd-tekst">Roboto Condensed is van zichzelf al smal, maar dat is niet genoeg: elke kop gaat daarna nog horizontaal naar 80% van zijn breedte. De hoogte blijft gelijk. Dit geldt overal waar je Roboto Condensed gebruikt: koppen, posts, knoppen, labels, data en tijden. Maak een kop dus niet smaller met een kleinere letter of krappere letterafstand.</p>
-    <p class="kzd-tekst"><b>Gebruik je ons eigen KZH-lettertype (H80)? Dan is die 80% al gedaan. Versmal hem niet nog eens, want dan wordt hij 64%.</b></p>
+    <p class="kzd-tekst"><b>Gebruik je ons eigen KZH-lettertype (H80)? Dan zijn de 80% en de letterafstand al gedaan. Versmal hem niet nog eens, want dan wordt hij 64%, en voeg geen letterafstand toe.</b></p>
     <div class="kzd-vergelijk">
       <div class="kzd-vak"><span class="woord woord--smal">Pronkzitting</span><p><b>Goed:</b> 80% breed.</p></div>
       <div class="kzd-vak kzd-vak--fout"><span class="woord">Pronkzitting</span><p><b>Fout:</b> 100% breed.</p></div>
