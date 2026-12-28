@@ -1,0 +1,80 @@
+/*
+ * De Kraonige Zwaone: basis voor huisstijl (kleuren, lettertypen en koppen).
+ * Hoort bij kraonige-zwaone-designgids.md. Lees die eerst.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Work+Sans:wght@400;500;600&display=swap");
+
+:root {
+  /* Kleuren */
+  --kzh-red: #e83f35;          /* primair */
+  --kzh-white: #ffffff;        /* primair */
+  --kzh-black: #111111;        /* secundair: alleen incidenteel voor tekst, nooit een vlak */
+  --kzh-gray-mourning: #767676;/* alleen voor een In memoriam */
+  --kzh-red-dark: #b82a22;     /* hover */
+  --kzh-red-darker: #8f1f19;   /* actief */
+  --kzh-red-light: #f4a19c;
+  --kzh-red-tint: #fceceb;
+
+  /* Lettertypen */
+  --font-display: "Roboto Condensed", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Wat een kop een Zwaone-kop maakt */
+  --display-tracking: -0.04em;
+  --display-scale-x: 0.8;
+
+  /* Ruimte (stappen van 4 px) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+}
+
+body { font-family: var(--font-body); font-size: 18px; line-height: 1.35; color: var(--kzh-black); background: var(--kzh-white); }
+
+/* Een kop: Roboto Condensed bold, hoofdletters, -0.04em en 80% breed.
+   De breedte van 125% zorgt dat de regel afbreekt waar de versmalde tekst echt vol is. */
+.kzh-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--display-tracking);
+  line-height: 0.95;
+  color: var(--kzh-red);
+  width: calc(100% / var(--display-scale-x));
+  transform: scaleX(var(--display-scale-x));
+  transform-origin: left center;
+}
+
+/* Contrastkop: een kop in een solid vlak in de tegengestelde kleur. */
+.kzh-contrastkop {
+  display: inline-block;
+  padding: 0.14em 0.35em 0.08em;
+  background: var(--kzh-red);
+  color: var(--kzh-white);
+  font: 700 32px/1 var(--font-display);
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: scaleX(var(--display-scale-x));
+  transform-origin: left center;
+}
+.kzh-contrastkop--wit { background: var(--kzh-white); color: var(--kzh-red); }            /* op een rode achtergrond */
+.kzh-contrastkop--outline { background: transparent; color: var(--kzh-red); border: 2px solid var(--kzh-red); }
+.kzh-contrastkop--outline-wit { background: transparent; color: var(--kzh-white); border: 2px solid var(--kzh-white); } /* op rood */
+
+/* Ander tekstelement in Roboto Condensed (knop, badge, label): zelfde 80%, geen kleinere letter. */
+.kzh-smal {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--display-tracking);
+  transform: scaleX(var(--display-scale-x));
+  transform-origin: left center;
+}
+
+/* Het balkmotief: een rode balk onder precies 45 graden. */
+.kzh-diagonal-bar {
+  height: 24px;
+  background: var(--kzh-red);
+  transform: rotate(-45deg);
+}
