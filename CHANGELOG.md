@@ -250,3 +250,15 @@ met de kolommen onder elkaar, niet). Nieuwe parameter eventblok_hoogte
 
 8.37.1: het menu in wp-admin heet nu Tickets in plaats van Evenementen (alleen
 de namen; post type en REST-adres blijven kz-evenementen).
+
+8.38.0: de Designgids op kraonigezwaone.nl/design: een losse pagina, buiten
+het thema om (zoals de Link-In-Bio), die voor ontwerpers buiten het team
+uitlegt wat de huisstijl is, in de opbouw van een klassiek huisstijlboekje:
+Kleuren, Lettertypen (kop tegenover body, de 80%-regel), Contrastkoppen,
+Logo en balkmotief, Taal en toon. Onderaan een download (/design/kzh-designgids.zip,
+per verzoek gebouwd uit assets/design/) en een directe link voor een AI
+(/design/ai.md, dezelfde regels als platte tekst). Er hoeft geen
+WordPress-pagina voor aangemaakt te worden; een pagina met de slug design
+wordt overschaduwd. De gids is een openbare selectie uit het design system
+"De Kraonige Zwaone": houd assets/design/ en includes/class-kz-designgids.php
+gelijk met dat design system.

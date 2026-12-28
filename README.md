@@ -44,6 +44,12 @@ De pagina is losse HTML (`includes/class-kz-link-in-bio.php` + `assets/css/kz-li
 
 Iconen, de URL-regel (`https://`, `http://`, `mailto:`, `tel:` — nooit `javascript:`) en de CSS staan ook in KZ-Studio, voor het voorbeeld in het beheerscherm (`src/lib/linkInBio.ts`, `src/pages/website/linkInBio.css`). Houd die gelijk.
 
+## Designgids (kraonigezwaone.nl/design)
+
+Sinds 8.38.0 tekent KZ Plugin een openbare huisstijlgids voor ontwerpers buiten het team, ingedeeld als een klassiek huisstijlboekje: Kleuren, Lettertypen (kop tegenover body, de 80%-regel), Contrastkoppen, Logo en balkmotief, Taal en toon, en onderaan een download en een link voor een AI. Net als de Link-In-Bio is het losse HTML buiten het thema om (`includes/class-kz-designgids.php` + `assets/css/kz-designgids.css`); er hoeft geen WordPress-pagina voor te bestaan. Drie adressen: `/design/` (de pagina), `/design/ai.md` (dezelfde regels als platte tekst, met CORS open, om aan een AI te geven) en `/design/kzh-designgids.zip` (per verzoek gebouwd uit `assets/design/` plus de logo's, dus nooit verouderd).
+
+De tekst en de pagina zijn een openbare selectie uit het design system "De Kraonige Zwaone" (zonder interne zaken). Verandert daar een regel, pas dan ook `assets/design/kraonige-zwaone-designgids.md`, `assets/design/kzh-basis.css` en de pagina aan.
+
 ## KZ-Recente Albums
 
 Sinds 8.32.0 is er naast **KZ-Recente Galerijen** (`[kz_recente_galerijen]`) het element **KZ-Recente Albums** (`[kz_recente_albums aantal="5" columns="5"]`): de meest recente NextGEN Gallery-albums, in precies hetzelfde ontwerp (zelfde CSS, `assets/css/kz-recente-galerijen.css`).

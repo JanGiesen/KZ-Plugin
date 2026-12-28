@@ -3,7 +3,7 @@
  * Plugin Name: KZ Plugin
  * Plugin URI: https://github.com/JanGiesen/KZ-Plugin
  * Description: WPBakery-elementen voor de Kraonige Zwaone website (carrousel, knop, event blok, eventblok lijst, header link, hover afbeelding, tab widget, KZ Vindt grid, ticket, recente galerijen, recente albums, evenement info, evenementen overzicht, motto, pagina, groeperingen, nieuws).
- * Version: 8.37.1
+ * Version: 8.38.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Kraonige Zwaone
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Directe toegang niet toegestaan.
 }
 
-define( 'KZ_PLUGIN_VERSION', '8.37.1' );
+define( 'KZ_PLUGIN_VERSION', '8.38.0' );
 define( 'KZ_PLUGIN_FILE', __FILE__ );
 define( 'KZ_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KZ_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -91,6 +91,9 @@ class KZ_Plugin {
         // Link-In-Bio op link.kraonigezwaone.nl (inhoud uit KZ-Studio).
         KZ_Link_In_Bio::init();
 
+        // Designgids op /design (huisstijl voor ontwerpers en AI).
+        KZ_Designgids::init();
+
         // KZ-Groeperingen en KZ-Nieuws: cache legen als een bericht verandert.
         KZ_Berichten_Grid::init();
 
@@ -124,6 +127,7 @@ class KZ_Plugin {
         require_once KZ_PLUGIN_PATH . 'includes/elements/class-kz-nieuws.php';
         require_once KZ_PLUGIN_PATH . 'includes/class-kz-evenementen.php';
         require_once KZ_PLUGIN_PATH . 'includes/class-kz-link-in-bio.php';
+        require_once KZ_PLUGIN_PATH . 'includes/class-kz-designgids.php';
         require_once KZ_PLUGIN_PATH . 'includes/class-kz-spiegel.php';
     }
 
