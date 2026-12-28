@@ -288,3 +288,4 @@ drie kleuren, niet voor posts, brieven, posters etc. Ook in ai.md.
 Adressen: /design/kzh-robotocondensed-h80.zip, /design/roboto-condensed.zip en
 /design/work-sans.zip. Roboto Condensed is van Google (Apache 2.0), Work Sans
 valt onder de SIL Open Font License 1.1.
+De omschrijvingen bij de vier kleuren zijn Jans eigen tekst: Rood en Wit "Tekst, elementen, achtergrond"; Zwart "Alleen incidenteel voor lopende tekst op wit. Nooit als vlak."; Grijs "Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond ter vervanging van rood, met witte tekst." Ook in ai.md.

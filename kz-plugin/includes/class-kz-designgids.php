@@ -300,25 +300,25 @@ class KZ_Designgids {
         <span class="kzd-kleur__rol">Hoofdkleur</span>
         <div><span class="kzd-kleur__naam">Rood</span>
           <dl><dt>HEX</dt><dd>#E83F35</dd><dt>RGB</dt><dd>232, 63, 53</dd></dl>
-          <p>Vlakken, koppen, randen en het balkmotief.</p></div>
+          <p>Tekst, elementen, achtergrond.</p></div>
       </div>
       <div class="kzd-kleur kzd-kleur--wit kzd-kleur--groot">
         <span class="kzd-kleur__rol">Hoofdkleur</span>
         <div><span class="kzd-kleur__naam" style="color:var(--rood)">Wit</span>
           <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255, 255, 255</dd></dl>
-          <p>Achtergrond, en tekst of logo op rood.</p></div>
+          <p>Tekst, elementen, achtergrond.</p></div>
       </div>
       <div class="kzd-kleur kzd-kleur--zwart">
         <span class="kzd-kleur__rol">Secundair</span>
         <div><span class="kzd-kleur__naam">Zwart</span>
           <dl><dt>HEX</dt><dd>#111111</dd><dt>RGB</dt><dd>17, 17, 17</dd></dl>
-          <p>Alleen incidenteel voor lopende tekst op wit, en voor haarlijnranden. Nooit als vlak.</p></div>
+          <p>Alleen incidenteel voor lopende tekst op wit. Nooit als vlak.</p></div>
       </div>
       <div class="kzd-kleur kzd-kleur--grijs">
         <span class="kzd-kleur__rol">Alleen In memoriam</span>
         <div><span class="kzd-kleur__naam">Grijs</span>
           <dl><dt>HEX</dt><dd>#767676</dd><dt>RGB</dt><dd>118, 118, 118</dd></dl>
-          <p>Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond, met witte tekst.</p></div>
+          <p>Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond ter vervanging van rood, met witte tekst.</p></div>
       </div>
     </div>
     <div class="kzd-schaal">

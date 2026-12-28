@@ -8,10 +8,10 @@ Rood en wit zijn de hoofdkleuren; zwart en grijs spelen een bijrol. Houd je aan 
 
 | Naam | Hex | Gebruik |
 |---|---|---|
-| Rood | `#E83F35` | Hoofdkleur, de belangrijkste. Vlakken, koppen, randen, het balkmotief. |
-| Wit | `#FFFFFF` | Hoofdkleur, de belangrijkste. Achtergrond, en tekst of logo op rood. |
-| Zwart | `#111111` | Secundair. Alleen incidenteel voor lopende tekst op wit, en voor haarlijnranden. Nooit als vlak. |
-| Grijs | `#767676` | Alleen voor ingetogen gevallen: een In memoriam, daar ook als volledige achtergrond met witte tekst. Niet als algemene neutrale kleur. |
+| Rood | `#E83F35` | Hoofdkleur, de belangrijkste. Tekst, elementen, achtergrond. |
+| Wit | `#FFFFFF` | Hoofdkleur, de belangrijkste. Tekst, elementen, achtergrond. |
+| Zwart | `#111111` | Secundair. Alleen incidenteel voor lopende tekst op wit. Nooit als vlak. |
+| Grijs | `#767676` | Ingetogen gevallen. Bij een In memoriam ook de volledige achtergrond ter vervanging van rood, met witte tekst. Niet als algemene neutrale kleur. |
 
 Rode schaal: voor hover, actieve status en subtiele achtergronden waar je echt niet uitkomt met twee of drie kleuren. Niet voor posts, brieven, posters etc. `#B82A22` (donker), `#8F1F19` (donkerder), `#F4A19C` (licht), `#FCECEB` (tint).
 

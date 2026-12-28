@@ -8,7 +8,7 @@
   /* Kleuren */
   --kzh-red: #e83f35;          /* primair */
   --kzh-white: #ffffff;        /* primair */
-  --kzh-black: #111111;        /* secundair: alleen incidenteel voor tekst, nooit een vlak */
+  --kzh-black: #111111;        /* secundair: alleen incidenteel voor lopende tekst op wit, nooit een vlak */
   --kzh-gray-mourning: #767676;/* alleen voor een In memoriam */
   --kzh-red-dark: #b82a22;     /* hover */
   --kzh-red-darker: #8f1f19;   /* actief */
