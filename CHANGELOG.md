@@ -298,3 +298,10 @@ letterafstand -0,04 em erin (na het versmallen -0,032 em per teken), kerning
 en alle tekens behouden, zonder hinting. Het is nu een .ttf en een kop is
 zonder instellingen even breed als op de website (gemeten: 2293,1 tegen 2292,5
 px bij 300 px). Het advies om de letterafstand op -75 te zetten is vervallen.
+Ook opgelost: de download van de lettertypen en de grote zip gaf op de echte
+site een kritieke WordPress-fout (de zip werd op de server gebouwd met
+wp_tempnam(), een functie die buiten het beheer niet geladen is). De zips zijn
+nu kant-en-klare bestanden in assets/design/zips/ die de plugin alleen
+doorgeeft; er wordt op de server niets meer gebouwd. Ze maak je opnieuw met
+./bouw-designzips.sh na elke wijziging in assets/design/ of de logo's (build.sh
+doet dat vanzelf). Ontbreekt een zip, dan volgt een gewone 404.

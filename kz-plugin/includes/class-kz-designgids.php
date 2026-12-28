@@ -9,7 +9,10 @@
  *   /design/               de gids als pagina, voor ontwerpers
  *   /design/ai.md          dezelfde regels als platte tekst, om aan een AI te geven
  *   /design/kzh-designgids.zip  de download (de tekst, kzh-basis.css, de logo's en de lettertypen)
- *   /design/<lettertype>.zip    een lettertype met zijn licentie (zie LETTERTYPEN)
+ *   /design/<lettertype>.zip    een lettertype met zijn licentie (zie lettertypen())
+ *
+ * De zips zijn kant-en-klare bestanden in assets/design/zips/ (gemaakt met
+ * bouw-designzips.sh); de plugin bouwt niets op de server en geeft ze alleen door.
  *
  * De tekst voor de AI en de download staan in assets/design/. De pagina is een
  * kopie van dezelfde regels in mooie vorm: wijzig je het ene, doe het andere ook.
@@ -117,15 +120,8 @@ class KZ_Designgids {
         if ( 'ai.md' === $onderdeel ) {
             self::stuur_md( 'HEAD' === $methode );
         }
-        if ( self::ZIPNAAM === $onderdeel ) {
-            self::stuur_zip( 'HEAD' === $methode );
-        }
-        if ( isset( self::lettertypen()[ $onderdeel ] ) ) {
-            $fonts = array();
-            foreach ( self::lettertypen()[ $onderdeel ] as $naam => $bestand ) {
-                $fonts[ $naam ] = KZ_PLUGIN_PATH . 'assets/design/fonts/' . $bestand;
-            }
-            self::bouw_zip( $onderdeel, $fonts, 'HEAD' === $methode, self::pagina_url() );
+        if ( self::ZIPNAAM === $onderdeel || isset( self::lettertypen()[ $onderdeel ] ) ) {
+            self::stuur_zip( $onderdeel, 'HEAD' === $methode );
         }
 
         status_header( 200 );
@@ -155,59 +151,30 @@ class KZ_Designgids {
         exit;
     }
 
-    /** De zip wordt per verzoek gebouwd uit assets/design/, zodat hij nooit verschilt van de tekst. */
-    private static function stuur_zip( $alleen_kop ) {
-        $dir    = KZ_PLUGIN_PATH . 'assets/design/';
-        $img    = KZ_PLUGIN_PATH . 'assets/img/';
-        $files  = array(
-            self::MD                  => $dir . self::MD,
-            'kzh-basis.css'           => $dir . 'kzh-basis.css',
-            'logo/KZH_LOGO_ROOD.svg'  => $img . 'kz-logo-rood.svg',
-            'logo/KZH_LOGO_WIT.svg'   => $img . 'kz-logo-wit.svg',
-            'logo/KZH_LOGO_FILLED.svg' => $img . 'kz-logo-filled-rood.svg',
-            'logo/KZH_LOGO_WHITE.svg'  => $img . 'kz-logo-filled-wit.svg',
-        );
-        // Alle lettertypen met hun licenties, elk bestand één keer.
-        foreach ( self::lettertypen() as $lijst ) {
-            foreach ( $lijst as $naam => $bestand ) {
-                $files[ 'lettertypen/' . $naam ] = $dir . 'fonts/' . $bestand;
-            }
-        }
-        self::bouw_zip( self::ZIPNAAM, $files, $alleen_kop, self::md_url() );
-    }
-
-    /** Bouwt een zip van naam => pad en stuurt hem. Zonder ZipArchive: terug naar $terugval. */
-    private static function bouw_zip( $zipnaam, $files, $alleen_kop, $terugval ) {
-        if ( ! class_exists( 'ZipArchive' ) ) {
-            // Geen zip-ondersteuning op de server: dan tenminste de tekst.
-            wp_safe_redirect( $terugval, 302 );
+    /**
+     * Stuurt een kant-en-klare zip uit assets/design/zips/. Er wordt niets op de
+     * server gebouwd, dus er kan hier ook niets op een andere PHP-versie of een
+     * ontbrekende uitbreiding stuklopen. Ontbreekt het bestand: gewoon een 404.
+     */
+    private static function stuur_zip( $zipnaam, $alleen_kop ) {
+        $pad = KZ_PLUGIN_PATH . 'assets/design/zips/' . $zipnaam;
+        if ( ! is_readable( $pad ) ) {
+            status_header( 404 );
+            header( 'Content-Type: text/plain; charset=utf-8' );
+            echo 'Deze download is niet beschikbaar.';
             exit;
         }
-
-        $tmp = wp_tempnam( $zipnaam );
-        $zip = new ZipArchive();
-        if ( ! $tmp || true !== $zip->open( $tmp, ZipArchive::OVERWRITE ) ) {
-            wp_safe_redirect( $terugval, 302 );
-            exit;
-        }
-        foreach ( $files as $naam => $pad ) {
-            if ( is_readable( $pad ) ) {
-                $zip->addFile( $pad, $naam );
-            }
-        }
-        $zip->close();
-
         status_header( 200 );
         header( 'Content-Type: application/zip' );
         header( 'Content-Disposition: attachment; filename="' . $zipnaam . '"' );
-        header( 'Content-Length: ' . filesize( $tmp ) );
+        header( 'Content-Length: ' . filesize( $pad ) );
         header( 'Cache-Control: public, max-age=300' );
+        header( 'X-Content-Type-Options: nosniff' );
         header_remove( 'Expires' );
         header_remove( 'Pragma' );
         if ( ! $alleen_kop ) {
-            readfile( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+            readfile( $pad ); // phpcs:ignore WordPress.WP.AlternativeFunctions
         }
-        wp_delete_file( $tmp );
         exit;
     }
 
