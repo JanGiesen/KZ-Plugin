@@ -13,7 +13,7 @@ Rood en wit zijn de hoofdkleuren; zwart en grijs spelen een bijrol. Houd je aan 
 | Zwart | `#111111` | Secundair. Alleen incidenteel voor lopende tekst op wit, en voor haarlijnranden. Nooit als vlak. |
 | Grijs | `#767676` | Alleen voor ingetogen gevallen: een In memoriam, daar ook als volledige achtergrond met witte tekst. Niet als algemene neutrale kleur. |
 
-Rode schaal, alleen voor hover, actieve status en subtiele achtergronden: `#B82A22` (donker), `#8F1F19` (donkerder), `#F4A19C` (licht), `#FCECEB` (tint).
+Rode schaal: voor hover, actieve status en subtiele achtergronden waar je echt niet uitkomt met twee of drie kleuren. Niet voor posts, brieven, posters etc. `#B82A22` (donker), `#8F1F19` (donkerder), `#F4A19C` (licht), `#FCECEB` (tint).
 
 Regels:
 
@@ -46,6 +46,31 @@ Er zijn er precies twee, allebei gratis bij Google Fonts:
 4. **Horizontaal versmald naar 80% breedte.** De hoogte blijft gelijk: een kop van 100 px hoog blijft 100 px hoog en wordt een vijfde smaller. In CSS: `transform: scaleX(0.8); transform-origin: left center;`. In een ontwerpprogramma: horizontale schaal van de tekst 80%, verticale schaal 100%.
 
 De 80% geldt overal waar Roboto Condensed staat: koppen, kopblokken, posts, knoppen, badges, tabs, labels boven formuliervelden, tabelkoppen, data en tijden. Work Sans wordt nooit versmald. Maak een kop ook niet smaller met een kleinere letter of een krappere letterafstand. Kan een programma letters niet versmallen, meld dat dan in plaats van de kop op volle breedte te zetten.
+
+### Ons eigen KZH-lettertype (de 80% is al ingebakken)
+
+Programma's die letters niet kunnen versmallen gebruiken `KZH_RobotoCondensed_H80_Bold.otf` (family `KZH_RobConBold_H80`): Roboto Condensed Bold, door ons zelf op 80% breedte gemaakt.
+
+- **Versmal hem NIET nog eens.** De 80% zit al in het bestand. Met `scaleX(0.8)` of een horizontale schaal van 80% kom je op 64% en is de kop te smal.
+- De letterafstand van -0.04em zit er níet in. Zet hem op ongeveer `-0.075em` (in Affinity, Figma of Canva: -75) om even breed uit te komen als de website. Kijk het na met het voorbeeld op kraonigezwaone.nl/design.
+- Hoofdletters en de overige regels (kleur, contrastkop, maten) gelden gewoon.
+- Op een website gebruik je gewoon Roboto Condensed met `scaleX(0.8)`, zoals hierboven; het KZH-bestand is er voor ontwerpprogramma's.
+- Licentie: Roboto Condensed is van Google (Apache 2.0); de bewerking mag gebruikt en gedeeld worden, met de licentietekst erbij. Die zit in elke download.
+
+```css
+@font-face {
+  font-family: "KZH Roboto Condensed H80";
+  src: url("KZH_RobotoCondensed_H80_Bold.otf") format("opentype");
+  font-weight: 700;
+}
+.kop-h80 {
+  font-family: "KZH Roboto Condensed H80", Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.075em;   /* geen scaleX: de 80% zit in het lettertype */
+}
+```
+
+Downloads: de zip `https://kraonigezwaone.nl/design/kzh-designgids.zip` bevat map `lettertypen/` met dit bestand, Roboto Condensed Bold, Work Sans (400, 500, 600) en de licenties. Losse zips: `/design/kzh-robotocondensed-h80.zip`, `/design/roboto-condensed.zip` en `/design/work-sans.zip`.
 
 ```css
 .kop {
@@ -128,6 +153,6 @@ Op een post staan de contrastkoppen als witte balken met rode tekst: de categori
 
 ## 7. Samenvatting in één oogopslag
 
-Wel: rood `#E83F35` en wit; Roboto Condensed bold, hoofdletters, -0.04em, 80% breed voor koppen; Work Sans voor tekst; contrastkoppen als solid vlak; het balkmotief onder 45 graden; solid vlakken; Nederlands met een vleugje Huusse'.
+Wel: rood `#E83F35` en wit; Roboto Condensed bold, hoofdletters, -0.04em, 80% breed voor koppen (maar nooit dubbel: het KZH-H80-lettertype is al 80%); Work Sans voor tekst; contrastkoppen als solid vlak; het balkmotief onder 45 graden; solid vlakken; Nederlands met een vleugje Huusse'.
 
 Niet: andere kleuren, verlopen, schaduwen of gloed; zwart of grijs als vlak; koppen op 100% breedte of in kleine letters; andere lettertypen; afgeronde kaarten; emoji; verzonnen data of spellingen.

@@ -266,3 +266,13 @@ body.kzd-pagina{margin:0}
   .kzd-spoor a:hover span{background:var(--accent);color:var(--vlak);padding-left:.35em}
   .kzd-spoor a[aria-current] span{background:var(--accent);color:var(--vlak);padding-left:.35em}
 }
+
+/* Lettertypen downloaden */
+.kzd-fontdl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 8px}
+.kzd-fontdl__item{display:flex;flex-direction:column;border:2px solid var(--rood);padding:20px 20px 22px}
+.kzd-fontdl__item>b{display:block;font-size:17px;margin-bottom:8px}
+.kzd-fontdl__item p{margin:0 0 14px;font-size:15px;line-height:1.45}
+.kzd-fontdl__item .kzd-knop{margin-top:auto}
+.kzd-fontdl__item--kzh{background:var(--rood-tint)}
+.kzd-fontdl__let{border-left:4px solid var(--rood);padding-left:12px}
+@media (max-width:900px){.kzd-fontdl{grid-template-columns:1fr}}

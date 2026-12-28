@@ -48,6 +48,8 @@ Iconen, de URL-regel (`https://`, `http://`, `mailto:`, `tel:` — nooit `javasc
 
 Sinds 8.38.0 tekent KZ Plugin een openbare huisstijlgids voor ontwerpers buiten het team, ingedeeld als een klassiek huisstijlboekje: Kleuren, Lettertypen (kop tegenover body, de 80%-regel), Contrastkoppen, Logo en balkmotief, Taal en toon, en onderaan een download en een link voor een AI. Net als de Link-In-Bio is het losse HTML buiten het thema om (`includes/class-kz-designgids.php` + `assets/css/kz-designgids.css`); er hoeft geen WordPress-pagina voor te bestaan. Drie adressen: `/design/` (de pagina), `/design/ai.md` (dezelfde regels als platte tekst, met CORS open, om aan een AI te geven) en `/design/kzh-designgids.zip` (per verzoek gebouwd uit `assets/design/` plus de logo's, dus nooit verouderd).
 
+Sinds 8.40.0 staan er in hoofdstuk Lettertypen downloadknoppen voor drie lettertypen, elk als zip met licentie (`assets/design/fonts/`, adressen `/design/kzh-robotocondensed-h80.zip`, `/design/roboto-condensed.zip`, `/design/work-sans.zip`; ook in de grote zip onder `lettertypen/`). `KZH_RobotoCondensed_H80_Bold.otf` is Roboto Condensed Bold (Google, Apache 2.0) met de 80% breedte al ingebakken: nooit nog eens versmallen (dan 64%); de letterafstand -0,04 em zit er niet in (ongeveer -0,075 em geeft dezelfde breedte als de website-kop). Work Sans is SIL OFL 1.1; geen van beide declareert een Reserved Font Name.
+
 De tekst en de pagina zijn een openbare selectie uit het design system "De Kraonige Zwaone" (zonder interne zaken). Verandert daar een regel, pas dan ook `assets/design/kraonige-zwaone-designgids.md`, `assets/design/kzh-basis.css` en de pagina aan.
 
 ## KZ-Recente Albums
