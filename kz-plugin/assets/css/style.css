@@ -339,6 +339,10 @@ div.kz-eventblok-tekst {
     cursor: pointer;
 }
 
+.kz-eventblok-eerder > .kz-eventblok-kop .KZ-EVENTHOME-TITEL {
+    margin-left: 0;
+}
+
 .kz-eventblok-pijl {
     flex: none;
     margin-left: 12px;
@@ -348,6 +352,10 @@ div.kz-eventblok-tekst {
     color: inherit;
     cursor: pointer;
     line-height: 0;
+}
+
+.kz-eventblok-meet .kz-eventblok-pijl svg {
+    transition: none;
 }
 
 .kz-eventblok-pijl svg {

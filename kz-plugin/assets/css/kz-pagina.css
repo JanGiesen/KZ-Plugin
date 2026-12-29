@@ -370,3 +370,8 @@ html:has(.kzp--vol){overflow-x:clip}
 @container kzp (max-width: 420px){
   .kzp .kzp__kop-titel{font-size:38px;line-height:46px}
 }
+
+/* Een sectie met een anker (/pagina/#naam): niet onder een vaste kop schuiven. */
+.kzp [id].kzp__sectie {
+    scroll-margin-top: var(--kzp-anker-afstand, 110px);
+}

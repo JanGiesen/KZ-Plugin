@@ -109,22 +109,112 @@ class KZ_Element_Eventblok {
         $marge = preg_match( '/^\d+$/', $marge ) ? absint( $marge ) : 10;
         $stijl = ' style="margin-bottom:' . esc_attr( $marge ) . 'px;"';
 
-        $vandaag = current_time( 'Y-m-d' );
-        $uit     = '<div class="' . esc_attr( $klasse ) . '">';
+        $vandaag = apply_filters( 'kz_eventblok_vandaag', current_time( 'Y-m-d' ) );
+        $lijst   = array_map(
+            function ( $ev ) {
+                return $ev + array( 'id' => '', 'ouder' => '', 'sub' => array() );
+            },
+            $lijst
+        );
+        $plan = self::indeling( $lijst, $vandaag );
+        $uit  = '<div class="' . esc_attr( $klasse ) . '">';
+        $eerder_gedaan = false;
         foreach ( $lijst as $ev ) {
-            $ev += array( 'id' => '', 'ouder' => '', 'sub' => array() );
+            if ( $plan && in_array( $ev['id'] . '|' . $ev['titel'] . '|' . $ev['start'], $plan['eerder'], true ) ) {
+                if ( ! $eerder_gedaan ) {
+                    $eerder_gedaan = true;
+                    $anderen       = array_values( array_filter( $lijst, function ( $x ) use ( $plan ) {
+                        return in_array( $x['id'] . '|' . $x['titel'] . '|' . $x['start'], $plan['eerder'], true );
+                    } ) );
+                    $uit .= self::eerder( $anderen, $stijl, $vandaag );
+                }
+                continue;
+            }
             if ( ! empty( $ev['sub'] ) && '' !== $ev['id'] ) {
-                $uit .= self::groep( $ev, $stijl, $vandaag );
+                $uit .= self::groep( $ev, $stijl, $vandaag, $plan && $plan['open'] === $ev['id'] );
                 continue;
             }
             $rij = self::blok( $ev, $stijl, $vandaag );
             // Een onderdeel dat ook in de lijst staat: weg zodra zijn ouder openklapt.
-            $uit .= '' !== $ev['ouder'] ? '<div class="kz-eventblok-los" data-kz-ouder="' . esc_attr( $ev['ouder'] ) . '">' . $rij . '</div>' : $rij;
+            if ( '' !== $ev['ouder'] ) {
+                $verborgen = $plan && $plan['open'] === $ev['ouder'] ? ' hidden' : '';
+                $uit .= '<div class="kz-eventblok-los" data-kz-ouder="' . esc_attr( $ev['ouder'] ) . '"' . $verborgen . '>' . $rij . '</div>';
+            } else {
+                $uit .= $rij;
+            }
         }
         if ( strpos( $uit, 'kz-eventblok-groep' ) !== false ) {
             wp_enqueue_script( 'kz-eventblok' );
         }
         return $uit . '</div>';
+    }
+
+    /** Dagen na de einddatum van het hoofdevenement waarin de lijst nog zo staat. */
+    const EERDER_DAGEN_NA = 7;
+
+    /**
+     * Zijn alle andere hoofdevenementen voorbij en komt (of is) er nog één
+     * evenement met onderdelen (5 Dolle Dagen), dan gaan die andere samen in
+     * "Eerdere events" en staat dat ene open. Tot en met een week na zijn
+     * einddatum; daarna weer de gewone lijst. Een onderdeel telt niet als ander
+     * event. Voorbij = vanaf de dag na de einddatum. Gelijk aan
+     * eventblokIndeling() in KZ-Studio (src/lib/kalender.ts).
+     *
+     * @return array{open:string,eerder:string[]}|null
+     */
+    public static function indeling( array $lijst, $vandaag ) {
+        $groep   = null;
+        $anderen = array();
+        foreach ( $lijst as $ev ) {
+            $ev += array( 'id' => '', 'ouder' => '', 'sub' => array() );
+            if ( '' !== $ev['ouder'] ) {
+                continue;
+            }
+            if ( ! empty( $ev['sub'] ) && '' !== $ev['id'] ) {
+                if ( null !== $groep ) {
+                    return null; // Twee hoofdevenementen met onderdelen: geen vaste keuze.
+                }
+                $groep = $ev;
+                continue;
+            }
+            $anderen[] = $ev;
+        }
+        if ( null === $groep || empty( $anderen ) ) {
+            return null;
+        }
+        foreach ( $anderen as $ev ) {
+            if ( ! self::is_verleden( $ev['start'], $ev['eind'], $vandaag ) ) {
+                return null;
+            }
+        }
+        $eind  = '' !== $groep['eind'] ? $groep['eind'] : $groep['start'];
+        $tot   = gmdate( 'Y-m-d', strtotime( $eind . ' 12:00:00 UTC' ) + self::EERDER_DAGEN_NA * 86400 );
+        if ( $vandaag > $tot ) {
+            return null;
+        }
+        $sleutels = array();
+        foreach ( $anderen as $ev ) {
+            $sleutels[] = $ev['id'] . '|' . $ev['titel'] . '|' . $ev['start'];
+        }
+        return array(
+            'open'   => $groep['id'],
+            'eerder' => $sleutels,
+        );
+    }
+
+    /** De regel "Eerdere events": dicht, met de voorbije evenementen eronder. */
+    private static function eerder( array $anderen, $stijl, $vandaag ) {
+        $sub = '';
+        foreach ( $anderen as $ev ) {
+            $sub .= self::blok( $ev, $stijl, $vandaag );
+        }
+        $knop = '<button type="button" class="kz-eventblok-pijl" aria-expanded="false" aria-label="' . esc_attr__( 'Toon eerdere events', 'kz-plugin' ) . '">'
+            . '<svg viewBox="0 0 24 20" width="26" height="22" aria-hidden="true" focusable="false"><path d="M12 2 L23 18 H1 Z" fill="currentColor"/></svg></button>';
+        return '<div class="kz-eventblok-groep kz-eventblok-eerder" data-kz-standaard="dicht" data-kz-id="eerder">'
+            . '<div class="KZ-EVENTHOME-BLOK KZ-EVENTHOME--licht kz-eventblok-kop"' . $stijl . '>'
+            . '<div class="kz-eventblok-tekst"><div class="KZ-EVENTHOME-TITEL">' . esc_html__( 'EERDERE EVENTS', 'kz-plugin' ) . '</div></div>' . $knop . '</div>'
+            . '<div class="kz-eventblok-sub" hidden>' . $sub . '</div>'
+            . '</div>';
     }
 
     /** De binnenkant van een blok: datum en titel. */
@@ -161,13 +251,13 @@ class KZ_Element_Eventblok {
      * daaronder (verborgen tot je uitklapt) de onderdelen, ingesprongen. De
      * tekst blijft een link als er een adres is; het driehoekje klapt uit.
      */
-    private static function groep( $ev, $stijl, $vandaag ) {
+    private static function groep( $ev, $stijl, $vandaag, $open = false ) {
         $klassen = self::klassen( $ev, $vandaag ) . ' kz-eventblok-kop';
         $binnen  = self::binnenkant( $ev );
         $tekst   = '' !== $ev['link']
             ? '<a class="kz-eventblok-tekst" href="' . esc_url( self::href( $ev['link'] ) ) . '">' . $binnen . '</a>'
             : '<div class="kz-eventblok-tekst">' . $binnen . '</div>';
-        $knop = '<button type="button" class="kz-eventblok-pijl" aria-expanded="false" aria-label="'
+        $knop = '<button type="button" class="kz-eventblok-pijl" aria-expanded="' . ( $open ? 'true' : 'false' ) . '" aria-label="'
             . esc_attr( sprintf( /* translators: %s: titel */ __( 'Toon onderdelen van %s', 'kz-plugin' ), $ev['titel'] ) ) . '">'
             . '<svg viewBox="0 0 24 20" width="26" height="22" aria-hidden="true" focusable="false"><path d="M12 2 L23 18 H1 Z" fill="currentColor"/></svg></button>';
 
@@ -176,9 +266,9 @@ class KZ_Element_Eventblok {
             $sub .= self::blok( $onderdeel, $stijl, $vandaag );
         }
 
-        return '<div class="kz-eventblok-groep" data-kz-id="' . esc_attr( $ev['id'] ) . '">'
+        return '<div class="kz-eventblok-groep' . ( $open ? ' kz-eventblok-open' : '' ) . '" data-kz-standaard="' . ( $open ? 'open' : 'dicht' ) . '" data-kz-id="' . esc_attr( $ev['id'] ) . '">'
             . '<div class="' . esc_attr( $klassen ) . '"' . $stijl . '>' . $tekst . $knop . '</div>'
-            . '<div class="kz-eventblok-sub" hidden>' . $sub . '</div>'
+            . '<div class="kz-eventblok-sub"' . ( $open ? '' : ' hidden' ) . '>' . $sub . '</div>'
             . '</div>';
     }
 

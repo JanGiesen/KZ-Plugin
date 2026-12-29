@@ -23,6 +23,32 @@
         } );
     }
 
+    /**
+     * Voert fn uit met de lijst in zijn standaardstand (zoals hij bij het laden
+     * staat) en zet daarna terug wat de bezoeker had open- of dichtgeklapt.
+     * Voor de hover-afbeelding naast het EventBlok: die houdt de hoogte van de
+     * standaardstand en groeit of krimpt dus niet mee met het uitklappen.
+     */
+    window.kzEventblokStandaard = function ( lijst, fn ) {
+        var groepen = lijst.querySelectorAll( '.kz-eventblok-groep' );
+        var oud = [];
+        lijst.classList.add( 'kz-eventblok-meet' );
+        Array.prototype.forEach.call( groepen, function ( g ) {
+            oud.push( g.classList.contains( 'kz-eventblok-open' ) );
+            zet( g, 'open' === g.getAttribute( 'data-kz-standaard' ) );
+        } );
+        try {
+            return fn();
+        } finally {
+            Array.prototype.forEach.call( groepen, function ( g, n ) {
+                zet( g, oud[ n ] );
+            } );
+            // Eerst laten doorrekenen, dan pas de overgang terug: anders draait het driehoekje zichtbaar mee.
+            void lijst.offsetHeight;
+            lijst.classList.remove( 'kz-eventblok-meet' );
+        }
+    };
+
     document.addEventListener( 'click', function ( e ) {
         var knop = e.target.closest ? e.target.closest( '.kz-eventblok-pijl' ) : null;
         var tekst = e.target.closest ? e.target.closest( 'div.kz-eventblok-tekst' ) : null;
