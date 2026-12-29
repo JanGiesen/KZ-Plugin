@@ -202,6 +202,7 @@ class KZ_Woordenlijst {
             'werkwoord'             => 'ww.',
             'bijvoeglijk naamwoord' => 'bnw.',
             'bijwoord'              => 'bijw.',
+            'voorzetsel'            => 'vz.',
             'tussenwerpsel'         => 'tw.',
             'uitdrukking'           => 'uitdr.',
             'eigennaam'             => 'eigenn.',
