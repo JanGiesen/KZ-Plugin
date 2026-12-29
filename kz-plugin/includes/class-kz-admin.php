@@ -82,7 +82,7 @@ class KZ_Admin {
         'event_overview'   => array(
             'label'     => 'KZ-Evenementen Overzicht',
             'shortcode' => 'kz_evenementen_overzicht',
-            'params'    => 'kolommen, categorie, sortering, max_aantal, leeg_tekst, el_class',
+            'params'    => 'kolommen, categorie, reeks, sortering, max_aantal, leeg_tekst, el_class',
         ),
         'motto'            => array(
             'label'     => 'KZ-Motto',

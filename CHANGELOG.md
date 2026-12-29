@@ -338,3 +338,10 @@ schrijfwijzen. Vraagt KZ-Studio 2.79.0.
 
 8.44.1: woordsoort "voorzetsel" (vz.) erbij voor de woordenlijst. Vraagt
 KZ-Studio 2.79.1 (migratie 0083).
+
+8.45.0: tickets kiezen op evenement in plaats van op categorie. Een ticketblok
+op een pagina (en KZ-Evenementen Overzicht, attribuut reeks) kan een reeks
+tonen, bv. Pronkzitting: alle tickets van de eerstvolgende editie, dus Zaal en
+Balkon in één blok, en volgend jaar vanzelf de nieuwe editie. Nieuwe meta
+kz_reeks en kz_evenement_id (gezet door KZ-Studio 2.82.0). De categorie blijft
+werken voor bestaande pagina's. Vraagt KZ-Studio 2.82.0.

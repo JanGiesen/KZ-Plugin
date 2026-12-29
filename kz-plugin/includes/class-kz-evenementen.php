@@ -60,6 +60,9 @@ class KZ_Evenementen {
             'kz_verkoop_start' => array( __CLASS__, 'schoon_datum' ),
             'kz_status'       => array( __CLASS__, 'schoon_status' ),
             'kz_categorie'    => 'sanitize_text_field',
+            // Sinds 8.45.0: de reeks (bv. "Pronkzitting") en het evenement waar het ticket onder hangt.
+            'kz_reeks'        => 'sanitize_text_field',
+            'kz_evenement_id' => 'sanitize_text_field',
             'kz_seizoen'      => array( __CLASS__, 'schoon_seizoen' ),
         );
         foreach ( $tekst as $sleutel => $schoonmaker ) {
@@ -144,7 +147,8 @@ class KZ_Evenementen {
      */
 
     public static function is_seizoenskaart( $post ) {
-        return 'seizoenskaart' === strtolower( trim( (string) get_post_meta( $post->ID, 'kz_categorie', true ) ) );
+        return 'seizoenskaart' === strtolower( trim( (string) get_post_meta( $post->ID, 'kz_categorie', true ) ) )
+            || 'seizoenskaart' === strtolower( trim( (string) get_post_meta( $post->ID, 'kz_reeks', true ) ) );
     }
 
     /**
@@ -305,6 +309,105 @@ class KZ_Evenementen {
             $laatste = $post;
         }
         return $laatste;
+    }
+
+    /**
+     * Alle tickets van de eerstvolgende editie van een reeks (bv. "Pronkzitting":
+     * Zaal en Balkon). Tickets horen bij een evenement (`kz_evenement_id`); de
+     * eerstvolgende editie is het evenement met een ticket dat nog niet
+     * verlopen is, en anders de laatst gehouden. Een reeks zonder datums
+     * (de Seizoenskaart) toont altijd al zijn tickets. Binnen een editie staan
+     * de tickets op volgorde van aanmaken.
+     *
+     * @param string $reeks Naam van de reeks, hoofdletterongevoelig.
+     * @return WP_Post[]
+     */
+    public static function kies_reeks( $reeks ) {
+        $reeks = strtolower( trim( (string) $reeks ) );
+        if ( '' === $reeks ) {
+            return array();
+        }
+        $groepen = array();
+        $posts   = get_posts(
+            array(
+                'post_type'        => self::POST_TYPE,
+                'post_status'      => 'publish',
+                'posts_per_page'   => -1,
+                'no_found_rows'    => true,
+                'orderby'          => 'ID',
+                'order'            => 'ASC',
+                'suppress_filters' => false,
+                'meta_query'       => array(
+                    array(
+                        'key'   => 'kz_reeks',
+                        'value' => $reeks,
+                        'compare' => 'LIKE',
+                    ),
+                ),
+            )
+        );
+        foreach ( $posts as $post ) {
+            if ( strtolower( trim( (string) get_post_meta( $post->ID, 'kz_reeks', true ) ) ) !== $reeks ) {
+                continue;
+            }
+            $evenement = trim( (string) get_post_meta( $post->ID, 'kz_evenement_id', true ) );
+            $sleutel   = '' !== $evenement ? $evenement : 'post-' . $post->ID;
+            if ( ! isset( $groepen[ $sleutel ] ) ) {
+                $groepen[ $sleutel ] = array(
+                    'posts'    => array(),
+                    'sleutel'  => '',
+                    'verlopen' => true,
+                    'datum'    => false,
+                );
+            }
+            $groepen[ $sleutel ]['posts'][] = $post;
+            $van = self::sorteersleutel( $post );
+            if ( '' !== $van ) {
+                $groepen[ $sleutel ]['datum'] = true;
+                if ( '' === $groepen[ $sleutel ]['sleutel'] || strcmp( $van, $groepen[ $sleutel ]['sleutel'] ) < 0 ) {
+                    $groepen[ $sleutel ]['sleutel'] = $van;
+                }
+                if ( ! self::is_verlopen( $post ) ) {
+                    $groepen[ $sleutel ]['verlopen'] = false;
+                }
+            } else {
+                // Zonder datum (Seizoenskaart): verloopt nooit.
+                $groepen[ $sleutel ]['verlopen'] = false;
+            }
+        }
+        if ( ! $groepen ) {
+            return array();
+        }
+
+        $komend = null;
+        $laatst = null;
+        foreach ( $groepen as $groep ) {
+            if ( ! $groep['verlopen'] ) {
+                if ( null === $komend || ( '' !== $groep['sleutel'] && ( '' === $komend['sleutel'] || strcmp( $groep['sleutel'], $komend['sleutel'] ) < 0 ) ) ) {
+                    $komend = $groep;
+                }
+            } elseif ( null === $laatst || strcmp( $groep['sleutel'], $laatst['sleutel'] ) > 0 ) {
+                $laatst = $groep;
+            }
+        }
+        $gekozen = null !== $komend ? $komend : $laatst;
+        return $gekozen ? $gekozen['posts'] : array();
+    }
+
+    /** Gebruikte reeksen, voor de keuzelijst in WPBakery. */
+    public static function reeksen() {
+        global $wpdb;
+        $waarden = $wpdb->get_col(
+            $wpdb->prepare(
+                "SELECT DISTINCT pm.meta_value FROM {$wpdb->postmeta} pm
+                 INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+                 WHERE pm.meta_key = %s AND pm.meta_value <> '' AND p.post_type = %s AND p.post_status IN ('publish', 'draft')
+                 ORDER BY pm.meta_value",
+                'kz_reeks',
+                self::POST_TYPE
+            )
+        );
+        return is_array( $waarden ) ? $waarden : array();
     }
 
     /** Gebruikte categorieën, voor de keuzelijsten in WPBakery. */
