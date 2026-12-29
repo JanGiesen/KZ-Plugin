@@ -541,6 +541,15 @@ class KZ_Element_Pagina {
                     if ( $b['verborgen'] ) {
                         continue;
                     }
+                    if ( 'automatisch' === $b['bron'] && '' !== $b['reeks'] && class_exists( 'KZ_Evenementen' ) && class_exists( 'KZ_Element_Event_Info' ) ) {
+                        // Sinds 8.45.0: alle tickets van de eerstvolgende editie van de reeks, elk een eigen kaart.
+                        foreach ( KZ_Evenementen::kies_reeks( $b['reeks'] ) as $post ) {
+                            list( $blok_atts, $omschrijving ) = KZ_Evenementen::naar_atts( $post );
+                            $blok_atts['max_width']          = 1 === $i['kolommen'] ? '820px' : '100%';
+                            $blokken                        .= '<div class="kzp__evenement">' . KZ_Element_Event_Info::render( $blok_atts, $omschrijving ) . '</div>';
+                        }
+                        continue;
+                    }
                     $blok = self::evenement( $b, 1 === $i['kolommen'] ? '820px' : '100%' );
                     if ( '' !== $blok ) {
                         $blokken .= '<div class="kzp__evenement">' . $blok . '</div>';
@@ -1452,6 +1461,7 @@ class KZ_Element_Pagina {
                         'verborgen'    => self::verborgen( $b ),
                         'bron'         => self::keuze( $b, 'bron', array( 'handmatig', 'automatisch' ), 'automatisch' ),
                         'categorie'    => self::tekst( $b, 'categorie', $l['categorie'] ),
+                        'reeks'        => self::tekst( $b, 'reeks', $l['categorie'] ),
                         'label'        => self::tekst( $b, 'label', $l['label'] ),
                         'titel'        => self::tekst( $b, 'titel', $l['titel'] ),
                         'omschrijving' => self::tekst( $b, 'omschrijving', $l['omschrijving'] ),

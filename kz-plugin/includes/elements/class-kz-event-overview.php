@@ -63,6 +63,13 @@ class KZ_Element_Event_Overview {
                     ),
                     array(
                         'type'        => 'textfield',
+                        'heading'     => __( 'Reeks', 'kz-plugin' ),
+                        'param_name'  => 'reeks',
+                        'value'       => '',
+                        'description' => __( 'Bv. Pronkzitting: toont alle tickets van de eerstvolgende editie van dat evenement (ingesteld in KZ-Studio). Leeg = werkt met de categorie hierboven.', 'kz-plugin' ),
+                    ),
+                    array(
+                        'type'        => 'textfield',
                         'heading'     => __( 'Maximaal aantal', 'kz-plugin' ),
                         'param_name'  => 'max_aantal',
                         'value'       => '',
@@ -102,6 +109,7 @@ class KZ_Element_Event_Overview {
                 'sortering'     => 'oplopend',
                 'alleen_komend' => 'nee',
                 'categorie'     => '',
+                'reeks'         => '',
                 'max_aantal'    => '',
                 'leeg_tekst'    => '',
                 'el_class'      => '',
@@ -115,9 +123,14 @@ class KZ_Element_Event_Overview {
         // Het oude attribuut alleen_komend wordt nog geaccepteerd maar doet
         // niets meer, zodat bestaande shortcodes blijven werken.
         $rijen = array();
-        foreach ( KZ_Evenementen::gesorteerd( trim( $atts['categorie'] ) ) as $post ) {
-            if ( ! KZ_Evenementen::is_verlopen( $post ) ) {
-                $rijen[] = $post;
+        if ( '' !== trim( $atts['reeks'] ) ) {
+            // Sinds 8.45.0: alle tickets van de eerstvolgende editie van een reeks.
+            $rijen = KZ_Evenementen::kies_reeks( $atts['reeks'] );
+        } else {
+            foreach ( KZ_Evenementen::gesorteerd( trim( $atts['categorie'] ) ) as $post ) {
+                if ( ! KZ_Evenementen::is_verlopen( $post ) ) {
+                    $rijen[] = $post;
+                }
             }
         }
 
