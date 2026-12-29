@@ -345,3 +345,14 @@ tonen, bv. Pronkzitting: alle tickets van de eerstvolgende editie, dus Zaal en
 Balkon in één blok, en volgend jaar vanzelf de nieuwe editie. Nieuwe meta
 kz_reeks en kz_evenement_id (gezet door KZ-Studio 2.82.0). De categorie blijft
 werken voor bestaande pagina's. Vraagt KZ-Studio 2.82.0.
+
+8.46.0: KZ-Eventblok Lijst: een evenement met onderdelen (bv. 5 Dolle Dagen) krijgt
+rechts een driehoekje dat de onderdelen ingesprongen uitklapt. Een onderdeel dat
+ook zelf in de lijst staat (de optocht) verhuist dan naar die lijst en staat er
+nooit dubbel. De tekst blijft een link; het driehoekje klapt uit. Zijn alle
+andere evenementen voorbij en komt alleen 5 Dolle Dagen nog, dan staan die samen
+dichtgeklapt onder "Eerdere events" en staat 5DD open, tot en met een week na de
+einddatum. De hover-afbeelding naast het EventBlok houdt de hoogte van de lijst
+zoals hij laadt. KZ-Pagina: elke sectie kan een anker krijgen (veld Anker in
+KZ-Studio), zodat /pagina/#naam naar die sectie springt, ook onder een vaste kop
+(--kzp-anker-afstand, standaard 110px). Vraagt KZ-Studio 2.86.0.

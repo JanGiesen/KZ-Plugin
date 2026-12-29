@@ -187,7 +187,7 @@ class KZ_Element_Pagina {
 
         $html = '';
         foreach ( $secties as $n => $sectie ) {
-            $html .= self::sectie( $sectie, $opmaak[ $n ] );
+            $html .= self::met_anker( self::sectie( $sectie, $opmaak[ $n ] ), $sectie );
         }
 
         $klasse = 'kz-pagina kzp' . ( 'kolom' === $atts['breedte'] ? '' : ' kzp--vol' ) . ( self::is_hjc( $slug ) ? ' kzp--hjc' : '' );
@@ -1209,7 +1209,13 @@ class KZ_Element_Pagina {
                 if ( ! is_array( $s ) || ! isset( $s['sjabloon'] ) || ! in_array( $s['sjabloon'], self::SJABLONEN, true ) ) {
                     continue;
                 }
-                $inhoud = self::schoon_inhoud( $s['sjabloon'], isset( $s['inhoud'] ) && is_array( $s['inhoud'] ) ? $s['inhoud'] : array() );
+                $ruw    = isset( $s['inhoud'] ) && is_array( $s['inhoud'] ) ? $s['inhoud'] : array();
+                $inhoud = self::schoon_inhoud( $s['sjabloon'], $ruw );
+                // Anker (8.46.0): de naam waarmee je naar deze sectie linkt, /pagina/#naam.
+                $anker = self::anker_naam( isset( $ruw['anker'] ) ? $ruw['anker'] : '' );
+                if ( '' !== $anker ) {
+                    $inhoud['anker'] = $anker;
+                }
                 // Een Datum + Sync zonder Intro telt niet mee in het om en om.
                 if ( 'datum_sync' === $s['sjabloon'] && null === $inhoud['intro'] ) {
                     continue;
@@ -1225,6 +1231,26 @@ class KZ_Element_Pagina {
             'titel'    => self::tekst( $json, 'titel', 120 ),
             'secties'  => $secties,
         );
+    }
+
+    /** Kleine letters, cijfers en streepjes, zoals ankerNaam() in KZ-Studio. */
+    public static function anker_naam( $w ) {
+        if ( ! is_string( $w ) ) {
+            return '';
+        }
+        $w = function_exists( 'remove_accents' ) ? remove_accents( $w ) : $w;
+        $w = strtolower( $w );
+        $w = trim( preg_replace( '/[^a-z0-9]+/', '-', $w ), '-' );
+        return substr( $w, 0, 40 );
+    }
+
+    /** Zet het anker als id op de sectie zelf (het eerste element van de sectie). */
+    private static function met_anker( $html, array $sectie ) {
+        $anker = isset( $sectie['inhoud']['anker'] ) ? $sectie['inhoud']['anker'] : '';
+        if ( '' === $anker || '' === $html ) {
+            return $html;
+        }
+        return preg_replace( '/^<(section|div)\b/', '<$1 id="' . esc_attr( $anker ) . '"', $html, 1 );
     }
 
     /** Gelijk aan normaliseer() in KZ-Studio. */
