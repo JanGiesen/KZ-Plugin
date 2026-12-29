@@ -331,3 +331,7 @@ website in de teamchat van KZ-Studio zet, en toont lidwoord, woordsoort
 (De Krössel, 't Blèk) telt niet mee bij het sorteren. Vraagt KZ-Studio 2.77.0
 (migraties 0079 en 0080 en de functie woordvoorstel). Vervangt de niet
 uitgebrachte 8.42.0: maak release kz-plugin-v8.43.0.
+
+8.44.0: de woordenlijst toont per woord "ook geschreven als" (andere
+schrijfwijzes uit KZ-Studio 2.79.0, migratie 0082) en zoekt ook op die
+schrijfwijzen. Vraagt KZ-Studio 2.79.0.
