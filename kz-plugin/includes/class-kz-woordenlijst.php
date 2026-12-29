@@ -173,6 +173,7 @@ class KZ_Woordenlijst {
                 'lidwoord'    => isset( $w['lidwoord'] ) && is_scalar( $w['lidwoord'] ) ? trim( (string) $w['lidwoord'] ) : '',
                 'woordsoort'  => self::woordsoort_schoon( isset( $w['woordsoort'] ) && is_scalar( $w['woordsoort'] ) ? (string) $w['woordsoort'] : '' ),
                 'meervoud'    => isset( $w['meervoud'] ) && is_scalar( $w['meervoud'] ) ? trim( (string) $w['meervoud'] ) : '',
+                'varianten'   => self::varianten_schoon( isset( $w['varianten'] ) ? $w['varianten'] : array() ),
                 'categorie'   => isset( $w['categorie'] ) && is_scalar( $w['categorie'] ) ? trim( (string) $w['categorie'] ) : '',
                 'gewijzigd'   => isset( $w['gewijzigd'] ) && is_scalar( $w['gewijzigd'] ) ? (string) $w['gewijzigd'] : '',
             );
@@ -208,6 +209,20 @@ class KZ_Woordenlijst {
         );
     }
 
+    /** De andere schrijfwijzes: alleen niet-lege tekst, hooguit 10. */
+    private static function varianten_schoon( $lijst ) {
+        $uit = array();
+        if ( ! is_array( $lijst ) ) {
+            return $uit;
+        }
+        foreach ( $lijst as $v ) {
+            if ( is_scalar( $v ) && '' !== trim( (string) $v ) ) {
+                $uit[] = trim( (string) $v );
+            }
+        }
+        return array_slice( array_values( array_unique( $uit ) ), 0, 10 );
+    }
+
     /** Alleen een bekende woordsoort komt door; anders leeg. */
     private static function woordsoort_schoon( $soort ) {
         $soort = trim( $soort );
@@ -238,7 +253,7 @@ class KZ_Woordenlijst {
 
     /** Zoektekst: kleine letters en zonder accenten, zodat "krossel" ook "Krössel" vindt. */
     private static function zoektekst( $w ) {
-        return strtolower( remove_accents( $w['woord'] . ' ' . $w['betekenis'] . ' ' . $w['toelichting'] . ' ' . $w['categorie'] . ' ' . $w['meervoud'] . ' ' . $w['woordsoort'] ) );
+        return strtolower( remove_accents( $w['woord'] . ' ' . $w['betekenis'] . ' ' . $w['toelichting'] . ' ' . $w['categorie'] . ' ' . $w['meervoud'] . ' ' . $w['woordsoort'] . ' ' . implode( ' ', $w['varianten'] ) ) );
     }
 
     /** Vaste woord van de dag: elke dag een ander woord met een betekenis. */
@@ -399,6 +414,7 @@ class KZ_Woordenlijst {
         }
         ?>
         <dt><a href="#<?php echo esc_attr( 'w-' . sanitize_title( $w['woord'] ) ); ?>"><?php echo esc_html( $w['woord'] ); ?></a><?php if ( $gram ) : ?> <span class="kzw-gram"<?php echo '' !== $w['woordsoort'] ? ' title="' . esc_attr( $w['woordsoort'] ) . '"' : ''; ?>><?php echo esc_html( implode( ' · ', $gram ) ); ?></span><?php endif; ?><?php if ( '' !== $w['categorie'] ) : ?> <span class="kzw-cat"><?php echo esc_html( $w['categorie'] ); ?></span><?php endif; ?></dt>
+        <?php if ( $w['varianten'] ) : ?><dd class="kzw-meervoud">ook geschreven als: <?php echo esc_html( implode( ' · ', $w['varianten'] ) ); ?></dd><?php endif; ?>
         <?php if ( '' !== $w['meervoud'] ) : ?><dd class="kzw-meervoud">meervoud: <?php echo esc_html( $w['meervoud'] ); ?></dd><?php endif; ?>
         <?php if ( '' !== $w['betekenis'] ) : ?><dd class="kzw-betekenis"><?php echo esc_html( $w['betekenis'] ); ?></dd><?php endif; ?>
         <?php if ( '' !== $w['toelichting'] ) : ?><dd class="kzw-toelichting"><?php echo esc_html( $w['toelichting'] ); ?></dd><?php endif; ?>
