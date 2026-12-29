@@ -320,6 +320,53 @@
     line-height: 1.2;
 }
 
+/* Evenement met onderdelen (KZ-Eventblok Lijst, 8.46.0): driehoekje rechts
+   (dicht: punt omhoog, open: omgedraaid) en de onderdelen ingesprongen. */
+.kz-eventblok-kop {
+    cursor: default;
+}
+
+.kz-eventblok-tekst {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+}
+
+div.kz-eventblok-tekst {
+    cursor: pointer;
+}
+
+.kz-eventblok-pijl {
+    flex: none;
+    margin-left: 12px;
+    padding: 6px 8px;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    line-height: 0;
+}
+
+.kz-eventblok-pijl svg {
+    transition: transform 0.2s ease;
+}
+
+.kz-eventblok-open > .kz-eventblok-kop .kz-eventblok-pijl svg {
+    transform: rotate(180deg);
+}
+
+.kz-eventblok-sub {
+    margin-left: 32px;
+}
+
+.kz-eventblok-sub[hidden],
+.kz-eventblok-los[hidden] {
+    display: none;
+}
+
 .KZ-EVENTHOME--licht {
     background-color: var(--kleur-lichtrood);
     color: var(--kleur-rood);
